@@ -1,0 +1,1381 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Новогодний кодекс MIRROR RP</title>
+<meta name="claude:search" content="Новогодний кодекс: полный свод правил игрового RP-сервера MIRROR RP с наказаниями. Можно искать по названию нарушения или номеру параграфа, фильтровать по разделам и типу наказания (штраф, КПЗ, бан). Тёмная зимняя тема со снегом и обратным отсчётом до Нового года. Похоже на устав или список правил сервера.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat+Alternates:wght@700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: one night-winter scene fixed behind everything (sky, aurora, stars, meteors, moon, spruce forest in snow, bokeh lights) with soft scroll parallax.
+   On top: script+block title lockup with a decorated tree, countdown tiles, category filters hung as baubles on a string, a sliding severity filter,
+   and rules as glass accordion cards. Every state change (open, filter, search) is animated: grid-rows accordion, FLIP reflow, staggered intro.
+   Single dark theme by design. */
+:root {
+  color-scheme: dark;
+  --font-display: "Montserrat Alternates", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-script: "Marck Script", "Segoe Script", cursive;
+  --bg: #050a1c;
+  --fg: #eef4ff;
+  --muted: #a9bddb;
+  --line: rgba(255, 255, 255, 0.13);
+  --glass: rgba(10, 20, 46, 0.64);
+  --glass-strong: rgba(7, 14, 34, 0.84);
+  --gold: #ffcd62;
+  --gold-soft: #ffe9a8;
+  --ice: #82d6ff;
+  --pink: #ff6b86;
+  --ink: #101a33;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --p: 0;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding-block: 0 2.5rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.wrap { position: relative; z-index: 1; max-width: 62rem; margin-inline: auto; }
+
+.progress { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 3px; z-index: 30; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--gold), var(--pink), var(--ice)); pointer-events: none; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.95s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 90ms); }
+
+/* ---------- Scene ---------- */
+.scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: linear-gradient(180deg, #040817 0%, #0a1a3b 46%, #143a63 80%, #1f5578 100%); }
+.aurora { position: absolute; inset: 0; transform: translate3d(0, calc(var(--p) * -0.02px), 0); }
+.aurora i { position: absolute; display: block; border-radius: 50%; filter: blur(70px); mix-blend-mode: screen; animation: drift 24s ease-in-out infinite alternate; }
+.aurora i:nth-child(1) { left: -10vw; top: 2vh; width: 70vw; height: 34vh; background: #2ee6a6; opacity: 0.2; }
+.aurora i:nth-child(2) { left: 30vw; top: 10vh; width: 65vw; height: 30vh; background: #7a5cff; opacity: 0.22; animation-duration: 31s; animation-direction: alternate-reverse; }
+.aurora i:nth-child(3) { right: -15vw; top: 0; width: 50vw; height: 26vh; background: #ff6b86; opacity: 0.12; animation-duration: 38s; }
+@keyframes drift { from { transform: translate(-6vw, 0) scale(1); } to { transform: translate(8vw, 5vh) scale(1.18); } }
+.stars { position: absolute; left: 0; top: 0; width: 1px; height: 1px; background: transparent; transform: translate3d(0, calc(var(--p) * -0.035px), 0); }
+.stars.big { width: 2px; height: 2px; border-radius: 50%; animation: twinkle 3.2s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: 0.25; } to { opacity: 1; } }
+.meteor { position: absolute; display: block; width: 110px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, #fff); opacity: 0; animation: meteor 11s linear infinite; }
+@keyframes meteor {
+  0% { opacity: 0; transform: translate(0, 0) rotate(28deg); }
+  2% { opacity: 0.9; }
+  12% { opacity: 0; transform: translate(320px, 180px) rotate(28deg); }
+  100% { opacity: 0; transform: translate(320px, 180px) rotate(28deg); }
+}
+.moon { position: absolute; top: 7vh; right: 8vw; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fffbe6, #f3e6b0 62%, #c9bd88); box-shadow: 0 0 40px 10px rgba(255, 244, 200, 0.32); transform: translate3d(0, calc(var(--p) * -0.07px), 0); }
+.forest { position: absolute; left: 0; bottom: 0; width: 100%; height: min(36vh, 340px); display: block; transform: translate3d(0, calc(var(--p) * 0.03px), 0); }
+.bokeh { position: absolute; inset: 0; transform: translate3d(0, calc(var(--p) * -0.09px), 0); }
+.bokeh i { position: absolute; display: block; border-radius: 50%; filter: blur(4px); opacity: 0.28; animation: floaty ease-in-out infinite alternate; }
+@keyframes floaty { from { transform: translateY(0) scale(1); opacity: 0.15; } to { transform: translateY(-26px) scale(1.15); opacity: 0.42; } }
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+/* ---------- Garland ---------- */
+.garland svg { display: block; }
+.garland .b { animation: glow 2.6s ease-in-out infinite alternate; }
+@keyframes glow { from { opacity: 0.45; } to { opacity: 1; } }
+
+/* ---------- Top bar ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.4rem 0; }
+.brand { display: flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-soft); }
+.btn { display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 0.9rem; font-size: 0.85rem; font-weight: 600; line-height: 1.2; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: border-color 0.3s var(--ease), background 0.3s var(--ease), transform 0.3s var(--ease); }
+.btn:hover { border-color: var(--gold); }
+.btn:active { transform: scale(0.97); }
+.btn[aria-pressed="true"] { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--glass)); }
+
+/* ---------- Hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr); gap: 1.5rem 2rem; align-items: center; padding-block: 1.75rem 1.5rem; }
+h1 { margin: 0; line-height: 1; }
+h1 .script { display: block; font-family: var(--font-script); font-weight: 400; font-size: clamp(2.3rem, 8vw, 4.2rem); color: var(--gold); text-shadow: 0 0 24px rgba(255, 205, 98, 0.55); transform: rotate(-3deg); transform-origin: left bottom; margin-bottom: -0.2em; position: relative; z-index: 1; }
+h1 .big { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 12.5vw, 7rem); letter-spacing: 0.02em; text-transform: uppercase; background: linear-gradient(180deg, #ffffff 25%, #bfe6ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 24px rgba(130, 214, 255, 0.35)); }
+.lead { margin: 1.2rem 0 0; max-width: 32rem; font-size: 1.1rem; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.meta li { font-size: 0.82rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.22rem 0.75rem; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.tree { width: 100%; max-width: 15rem; justify-self: center; height: auto; filter: drop-shadow(0 0 30px rgba(255, 205, 98, 0.2)); animation: rise 0.95s var(--ease) backwards, bob 7s ease-in-out 0.95s infinite alternate; animation-delay: calc(var(--d, 0) * 90ms), calc(var(--d, 0) * 90ms + 0.95s); }
+@keyframes bob { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
+.tree .tw { animation: glow 2.2s ease-in-out infinite alternate; }
+.tree .star { animation: starpulse 3s ease-in-out infinite alternate; transform-origin: 120px 30px; }
+@keyframes starpulse { from { transform: scale(0.92); } to { transform: scale(1.12); } }
+
+.countdown { margin-top: 1.5rem; max-width: 32rem; }
+.countdown-h { margin-bottom: 0.6rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+.cell { padding: 0.7rem 0.8rem 0.65rem; background: var(--glass); border: 1px solid var(--line); border-radius: 1rem; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); overflow: hidden; }
+.cell b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 6vw, 2.5rem); line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--gold); }
+.cell:last-child b { color: var(--pink); }
+.cell span { display: block; margin-top: 0.15rem; font-size: 0.78rem; color: var(--muted); }
+.count-done { margin: 0; padding: 1rem 1.2rem; background: var(--glass); border: 1px solid var(--line); border-radius: 1rem; font-family: var(--font-script); font-size: 2rem; color: var(--gold); }
+
+/* ---------- Baubles ---------- */
+.ball { position: relative; display: inline-grid; place-items: center; flex: none; width: var(--s); height: var(--s); border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle at 50% 46%, var(--c) 0 52%, color-mix(in srgb, var(--c) 62%, #000) 100%);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--c) 35%, transparent); }
+.ball::before { content: ""; position: absolute; left: 50%; top: calc(var(--s) * -0.1); width: calc(var(--s) * 0.3); height: calc(var(--s) * 0.17); transform: translateX(-50%); border-radius: 3px 3px 0 0; background: linear-gradient(#ffe8a3, #c9962c); }
+.ball::after { content: ""; position: absolute; left: 50%; top: calc(var(--s) * -0.22); width: calc(var(--s) * 0.17); height: calc(var(--s) * 0.14); transform: translateX(-50%); border: 1.5px solid #e6bf5a; border-bottom: 0; border-radius: 4px 4px 0 0; }
+.ball b { position: relative; font-weight: 800; font-size: calc(var(--s) * 0.3); color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
+
+/* ---------- Toolbar ---------- */
+.toolbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; padding-block: 0.6rem; }
+.search { display: flex; align-items: center; gap: 0.7rem; background: var(--glass-strong); border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.65rem 0.2rem 1.1rem; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+.search:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 205, 98, 0.25), 0 10px 30px rgba(0, 0, 0, 0.3); }
+.search svg { flex: none; color: var(--gold); }
+.search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: 1.02rem; padding: 0.8rem 0; outline: none; }
+.search input::placeholder { color: var(--muted); opacity: 0.9; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search kbd { font: 600 0.75rem var(--font-body); color: var(--muted); border: 1px solid var(--line); border-radius: 0.4rem; padding: 0.1rem 0.45rem; }
+.search .clear { display: none; border: 0; background: rgba(255, 255, 255, 0.12); color: var(--fg); width: 1.8rem; height: 1.8rem; border-radius: 50%; cursor: pointer; line-height: 1; font-size: 1.1rem; transition: background 0.2s; }
+.search .clear:hover { background: rgba(255, 255, 255, 0.22); }
+.search.has-q kbd { display: none; }
+.search.has-q .clear { display: inline-block; }
+@media (hover: none) { .search kbd { display: none; } }
+
+/* ---------- Category baubles on a string ---------- */
+.balls { overflow-x: auto; scrollbar-width: none; margin-top: 0.6rem; padding-bottom: 0.7rem; }
+.balls::-webkit-scrollbar { display: none; }
+.balls { cursor: grab; }
+.balls.dragging { cursor: grabbing; user-select: none; }
+.balls-nav { display: flex; justify-content: flex-end; gap: 0.4rem; margin-top: 0.6rem; }
+.balls-nav button { width: 2.2rem; height: 2.2rem; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); color: var(--fg); font-size: 1.3rem; line-height: 1; cursor: pointer; transition: border-color 0.3s, color 0.3s; }
+.balls-nav button:hover { border-color: var(--gold); color: var(--gold); }
+.balls-in { position: relative; display: flex; gap: 1.2rem; min-width: max-content; padding-inline: 0.5rem; }
+.balls-in::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4) 6%, rgba(255, 255, 255, 0.4) 94%, transparent); }
+.ballbtn { display: flex; flex-direction: column; align-items: center; width: 5.4rem; padding: 0; background: none; border: 0; cursor: pointer; transition: transform 0.45s var(--ease), opacity 0.35s; }
+.ballbtn .hang { display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; }
+.ballbtn .string { width: 1px; height: 1rem; background: rgba(255, 255, 255, 0.4); }
+.ballbtn .ball { --s: 3.7rem; margin-top: 0.55rem; transition: box-shadow 0.45s var(--ease); }
+.ballbtn .lab { margin-top: 0.55rem; font-size: 0.8rem; font-weight: 600; line-height: 1.25; color: var(--muted); text-wrap: balance; transition: color 0.3s; }
+.ballbtn:hover .hang { animation: swing 1.4s var(--ease); }
+@keyframes swing { 0% { transform: rotate(0); } 20% { transform: rotate(7deg); } 45% { transform: rotate(-5deg); } 70% { transform: rotate(2.5deg); } 100% { transform: rotate(0); } }
+.ballbtn:hover { transform: translateY(-3px); }
+.ballbtn[aria-pressed="true"] { transform: translateY(3px); }
+.ballbtn[aria-pressed="true"] .ball { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--c), 0 0 26px var(--c); }
+.ballbtn[aria-pressed="true"] .lab { color: var(--fg); }
+.ballbtn[data-zero="1"] { opacity: 0.4; }
+
+/* ---------- Severity filter ---------- */
+.frow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-top: 0.2rem; }
+.flabel { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.seg { position: relative; display: inline-flex; max-width: 100%; padding: 0.25rem; gap: 0.15rem; overflow-x: auto; scrollbar-width: none; background: var(--glass); border: 1px solid var(--line); border-radius: 999px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.seg::-webkit-scrollbar { display: none; }
+.seg .thumb { position: absolute; top: 0.25rem; bottom: 0.25rem; left: 0; width: 0; border-radius: 999px; background: rgba(255, 205, 98, 0.18); border: 1px solid rgba(255, 205, 98, 0.5); transition: transform 0.5s var(--ease), width 0.5s var(--ease); pointer-events: none; }
+.seg button { position: relative; flex: none; padding: 0.4rem 0.8rem; border: 0; border-radius: 999px; background: transparent; font-size: 0.85rem; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; transition: color 0.3s; }
+.seg button:hover { color: var(--fg); }
+.seg button[aria-pressed="true"] { color: var(--gold); }
+
+.subbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; margin-top: 0.7rem; font-size: 0.9rem; color: var(--muted); }
+.link { background: none; border: 0; padding: 0.2rem 0; cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--ice); text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s; }
+.link:hover { color: #fff; }
+
+/* ---------- Переключатели: пружина, свечение, искры ---------- */
+:root { --spring: cubic-bezier(0.34, 1.75, 0.5, 1); }
+h1 .big { font-size: clamp(2.6rem, 9.5vw, 5.4rem); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem; }
+.tools .seg { padding: 0.2rem; }
+.tools .seg button { padding: 0.3rem 0.7rem; font-weight: 700; letter-spacing: 0.04em; }
+.seg { --tc: rgba(255, 255, 255, 0.5); }
+.seg:has([data-sev="mute"][aria-pressed="true"]) { --tc: #5fe08a; }
+.seg:has([data-sev="ban"][aria-pressed="true"]) { --tc: #ff5c5c; }
+.seg.lang { --tc: #ffcd62; }
+.seg .thumb { transition: transform 0.7s var(--spring), width 0.7s var(--spring), background 0.4s, border-color 0.4s, box-shadow 0.4s; box-shadow: 0 0 20px -2px var(--tc), inset 0 0 14px -4px var(--tc); }
+.seg .thumb.go { animation: thumbgo 0.7s var(--ease); }
+@keyframes thumbgo { 0% { scale: 1 1; } 28% { scale: 1.28 0.74; filter: brightness(1.6); } 62% { scale: 0.93 1.14; } 100% { scale: 1 1; filter: none; } }
+.seg button[aria-pressed="true"] { animation: labelpop 0.6s var(--spring); }
+@keyframes labelpop { 0% { transform: translateY(5px) scale(0.8); } 100% { transform: none; } }
+.ballbtn[aria-pressed="true"] .ball { animation: ballpop 0.7s var(--spring); }
+@keyframes ballpop { 0% { scale: 0.7; } 60% { scale: 1.18; } 100% { scale: 1; } }
+#snowBtn::after { content: ""; width: 2.1rem; height: 1.15rem; border-radius: 999px; margin-left: 0.15rem; background-color: rgba(255, 255, 255, 0.16); background-image: radial-gradient(circle, #fff 47%, transparent 52%); background-repeat: no-repeat; background-size: 0.9rem 0.9rem; background-position: 0.13rem 50%; box-shadow: inset 0 0 0 1px var(--line); transition: background-position 0.55s var(--spring), background-color 0.35s, box-shadow 0.35s; }
+#snowBtn[aria-pressed="true"]::after { background-position: calc(100% - 0.13rem) 50%; background-color: var(--gold); box-shadow: 0 0 14px rgba(255, 205, 98, 0.65); }
+.btn:active, .seg button:active, .ballbtn:active { transform: scale(0.94); }
+.tgbtn { text-decoration: none; color: var(--fg); }
+.tgbtn:hover { border-color: var(--ice); color: var(--ice); }
+.fx { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 90; pointer-events: none; }
+.fx .spark, .fx .ring { position: absolute; display: block; pointer-events: none; }
+.fx .spark { width: 7px; height: 7px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--sc); box-shadow: 0 0 10px var(--sc), 0 0 2px #fff; }
+.fx .ring { width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; border: 2px solid var(--sc); box-shadow: 0 0 14px var(--sc); }
+
+/* ---------- Выбор языка при входе ---------- */
+.gate { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1.5rem; background: radial-gradient(circle at 50% 40%, rgba(20, 50, 99, 0.72), rgba(4, 8, 23, 0.94)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: opacity 0.6s var(--ease), transform 0.8s var(--ease), visibility 0s 0.8s; }
+.gate.out { opacity: 0; visibility: hidden; transform: scale(1.06); pointer-events: none; }
+.gate-in { text-align: center; max-width: 30rem; width: 100%; animation: rise 0.9s var(--ease) backwards; }
+.gate-logo { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 11vw, 4.2rem); letter-spacing: 0.03em; background: linear-gradient(180deg, #fff 25%, #bfe6ff 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 24px rgba(130, 214, 255, 0.4)); }
+.gate-sub { margin: 0.4rem 0 1.6rem; color: var(--gold-soft); font-family: var(--font-script); font-size: 1.7rem; }
+.gate-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.gbtn { cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 1.2rem 0.8rem; border-radius: 1.2rem; border: 1px solid var(--line); background: var(--glass); transition: transform 0.4s var(--spring), border-color 0.3s, box-shadow 0.3s; }
+.gbtn b { font-family: var(--font-display); font-size: 1.9rem; color: var(--gold); }
+.gbtn span { font-weight: 600; }
+.gbtn:hover { transform: translateY(-5px) scale(1.04); border-color: var(--gold); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4), 0 0 26px rgba(255, 205, 98, 0.35); }
+.gbtn:active { transform: scale(0.96); }
+@media (max-width: 560px) { .top { flex-wrap: wrap; } .tgbtn #tgLbl { display: none; } }
+
+/* ---------- Rules ---------- */
+.group { margin-top: 2.4rem; }
+.gh { display: flex; align-items: center; gap: 0.9rem; }
+.gh h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 3.4vw, 1.6rem); letter-spacing: -0.005em; }
+.gh .gl { flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 70%, transparent), transparent); }
+.group > p { margin: 0.2rem 0 1rem; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.1rem; align-items: start; }
+#rules.intro .group { animation: rise 0.9s var(--ease) backwards; animation-delay: 0.35s; }
+#rules.intro .card { animation: rise 0.8s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 45ms + 0.45s); }
+
+.card { position: relative; min-width: 0; background: var(--glass); border: 1px solid var(--line); border-radius: 1.1rem; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); scroll-margin-top: 6.5rem;
+  transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease), background 0.45s var(--ease); }
+.card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.45s var(--ease);
+  background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c) 22%, transparent), transparent 62%); }
+.card:hover::before { opacity: 1; }
+.card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 55%, transparent); }
+.card[data-open] { transform: none; background: rgba(12, 24, 54, 0.74); border-color: color-mix(in srgb, var(--c) 60%, transparent); box-shadow: 0 16px 44px rgba(0, 0, 0, 0.38), 0 0 0 1px color-mix(in srgb, var(--c) 22%, transparent); }
+
+.card-head { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.95rem; width: 100%; padding: 1.1rem 1.1rem; background: none; border: 0; border-radius: inherit; text-align: left; cursor: pointer; color: inherit; }
+.card-head:focus-visible { outline-offset: -3px; }
+.card .ball b { font-size: 0.66rem; letter-spacing: -0.02em; }
+.card .ball { --s: 2.7rem; margin-top: 0.35rem; transition: transform 0.5s var(--ease); }
+.card-head:hover .ball { transform: rotate(-8deg) scale(1.05); }
+.head-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; min-width: 0; }
+.title { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; line-height: 1.3; overflow-wrap: anywhere; }
+.chev { width: 1.15rem; height: 1.15rem; color: var(--muted); transition: transform 0.55s var(--ease), color 0.3s; }
+.card[data-open] .chev { transform: rotate(180deg); color: var(--c); }
+
+.panel { position: relative; z-index: 1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease); }
+.card[data-open] .panel { grid-template-rows: 1fr; }
+.panel-in { min-height: 0; overflow: hidden; visibility: hidden; padding-inline: 1.2rem; transition: visibility 0s 0.55s; }
+.card[data-open] .panel-in { visibility: visible; transition-delay: 0s; }
+.panel-in > * { opacity: 0; transform: translateY(-10px); transition: opacity 0.3s ease, transform 0.55s var(--ease); }
+.card[data-open] .panel-in > * { opacity: 1; transform: none; transition-delay: 0.1s; }
+.panel-in > * + * { transition-delay: 0s; }
+.card[data-open] .panel-in > * + * { transition-delay: 0.17s; }
+.text { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.98rem; }
+.panel-actions { padding-bottom: 1.15rem; }
+
+.head-text { flex-wrap: wrap; }
+.pun { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.7rem; margin: 0 0 0.9rem; padding: 0.55rem 0.8rem; border-left: 3px solid var(--c); border-radius: 0.5rem; background: rgba(255, 255, 255, 0.05); }
+.pun span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c); }
+.pun b { font-weight: 600; color: var(--fg); }
+.pill { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.22rem 0.62rem; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+.pill[data-sev="warn"] { color: var(--gold); background: rgba(255, 205, 98, 0.12); border-color: rgba(255, 205, 98, 0.35); }
+.pill[data-sev="mute"] { color: #5fe08a; background: rgba(95, 224, 138, 0.13); border-color: rgba(95, 224, 138, 0.4); }
+.pill[data-sev="ban"] { color: #ff5c5c; background: rgba(255, 92, 92, 0.13); border-color: rgba(255, 92, 92, 0.4); }
+.pill[data-sev="kpz"] { color: #ff9a5c; background: rgba(255, 154, 92, 0.13); border-color: rgba(255, 154, 92, 0.4); }
+.pill[data-sev="info"] { color: var(--muted); border-color: var(--line); }
+mark { background: var(--gold); color: #1b1400; border-radius: 3px; padding: 0 0.15em; }
+
+.empty { margin-top: 2rem; padding: 1.5rem; background: var(--glass); border: 1px dashed rgba(255, 255, 255, 0.28); border-radius: 1.1rem; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.empty h3 { margin: 0 0 0.4rem; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
+.empty p { margin: 0 0 1rem; color: var(--muted); }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; margin-top: 3rem; padding: 1.1rem 1.3rem; background: var(--glass); border: 1px solid var(--line); border-radius: 1.1rem; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: 0.9rem; color: var(--muted); }
+footer .sign { font-family: var(--font-script); font-size: 1.4rem; color: var(--gold); }
+
+/* ---------- Floating bits ---------- */
+.totop { position: fixed; right: env(safe-area-inset-right, 0px); bottom: calc(22vh + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 3.1rem; height: 4.6rem; display: grid; place-items: center; overflow: hidden; border-radius: 1.6rem 0 0 1.6rem; border: 1px solid var(--line); border-right: 0; background: var(--glass-strong); color: var(--gold); cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  opacity: 0; transform: translateX(110%); visibility: hidden; transition: opacity 0.4s var(--ease), transform 0.6s var(--ease), visibility 0s 0.5s, border-color 0.3s, box-shadow 0.3s; }
+.totop.show { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+.totop:hover { border-color: var(--gold); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 22px rgba(255, 205, 98, 0.35); }
+.totop svg { width: 1.45rem; height: 1.45rem; }
+.totop:hover svg { animation: arrowbob 1s ease-in-out infinite; }
+@keyframes arrowbob { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-4px); } }
+.totop.fly svg { animation: flyup 0.9s var(--ease); }
+@keyframes flyup { 0% { transform: translateY(0); opacity: 1; } 45% { transform: translateY(-160%); opacity: 0; } 46% { transform: translateY(160%); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+@media (max-width: 560px) { .totop { width: 2.6rem; height: 4rem; } }
+.toast { position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); z-index: 50; max-width: calc(100vw - 2rem); padding: 0.65rem 1.1rem; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--gold); color: var(--fg); font-size: 0.9rem; font-weight: 600; text-align: center; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
+  opacity: 0; transform: translate(-50%, 18px); pointer-events: none; transition: opacity 0.35s var(--ease), transform 0.5s var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .tree { display: none; }
+  .moon { width: 48px; height: 48px; right: 6vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* цвета фильтра «Что грозит» */
+.seg button[data-sev="all"], .seg button[data-sev="all"]:hover, .seg button[data-sev="all"][aria-pressed="true"] { color: #fff; }
+.seg button[data-sev="warn"], .seg button[data-sev="warn"]:hover, .seg button[data-sev="warn"][aria-pressed="true"] { color: var(--gold); }
+.seg button[data-sev="mute"], .seg button[data-sev="mute"]:hover, .seg button[data-sev="mute"][aria-pressed="true"] { color: #5fe08a; }
+.seg button[data-sev="ban"], .seg button[data-sev="ban"]:hover, .seg button[data-sev="ban"][aria-pressed="true"] { color: #ff5c5c; }
+.seg:has([data-sev="all"][aria-pressed="true"]) .thumb { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.55); }
+.seg:has([data-sev="mute"][aria-pressed="true"]) .thumb { background: rgba(95, 224, 138, 0.18); border-color: rgba(95, 224, 138, 0.55); }
+.seg button[data-sev="kpz"], .seg button[data-sev="kpz"]:hover, .seg button[data-sev="kpz"][aria-pressed="true"] { color: #ff9a5c; }
+.seg:has([data-sev="kpz"][aria-pressed="true"]) .thumb { background: rgba(255, 154, 92, 0.18); border-color: rgba(255, 154, 92, 0.55); }
+.seg:has([data-sev="ban"][aria-pressed="true"]) .thumb { background: rgba(255, 92, 92, 0.2); border-color: rgba(255, 92, 92, 0.6); }
+</style>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Language / Мова / Язык">
+  <div class="gate-in">
+    <div class="gate-logo">MIRROR RP</div>
+    <p class="gate-sub">Оберіть мову · Выберите язык</p>
+    <div class="gate-btns">
+      <button type="button" class="gbtn" data-lang="uk"><b>UA</b><span>Українська</span></button>
+      <button type="button" class="gbtn" data-lang="ru"><b>RU</b><span>Русский</span></button>
+    </div>
+  </div>
+</div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="scene" aria-hidden="true">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="stars" id="stars1"></div>
+  <div class="stars big" id="stars2"></div>
+  <i class="meteor" style="top:12vh;left:18vw;animation-delay:2s"></i>
+  <i class="meteor" style="top:6vh;left:55vw;animation-delay:7s;animation-duration:14s"></i>
+  <div class="moon"></div>
+  <svg class="forest" id="forest" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice"></svg>
+  <div class="bokeh" id="bokeh"></div>
+</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <div class="garland" id="garland" aria-hidden="true"></div>
+
+  <header class="top rise" style="--d:0">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.6 6.7 7.2.5-5.5 4.6 1.8 7-6.1-3.9-6.1 3.9 1.8-7L2.2 8.7l7.2-.5z"/></svg>
+      <span id="brandTxt">MIRROR RP · 2027</span>
+    </div>
+    <div class="tools">
+    <div class="seg lang" id="langSeg" role="group" aria-label="Language">
+      <i class="thumb"></i>
+      <button type="button" data-lang="uk" aria-pressed="false">UA</button>
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+    </div>
+    <a class="btn tgbtn" id="tgBtn" href="https://t.me/MIRROR_RP2" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.3 2.9 10.5c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5ZM8.4 13l9.9-6.2c.5-.3.9-.1.5.2L10.6 14l-.3 3.5L8.4 13Z"/></svg><span id="tgLbl">Telegram</span>
+    </a>
+    <button class="btn" id="snowBtn" type="button" aria-pressed="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M5 7l14 10M19 7 5 17"/></svg><span id="snowLbl">Снег</span>
+    </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1 class="rise" style="--d:1"><span class="script" id="h1s">Новогодний</span><span class="big">MIRROR RP</span></h1>
+      <p class="lead rise" style="--d:2">Полный свод правил MIRROR RP: за что и какое наказание. Ищите по названию, номеру параграфа или размеру штрафа.</p>
+      <ul class="meta rise" id="meta" style="--d:3"></ul>
+      <div class="countdown rise" style="--d:4" aria-label="Обратный отсчёт до Нового года">
+        <div class="countdown-h">До 2027 года осталось</div>
+        <div class="cells" id="cells">
+          <div class="cell"><b>00</b><span>дней</span></div>
+          <div class="cell"><b>00</b><span>часов</span></div>
+          <div class="cell"><b>00</b><span>минут</span></div>
+          <div class="cell"><b>00</b><span>секунд</span></div>
+        </div>
+      </div>
+    </div>
+    <svg class="tree" style="--d:2" viewBox="0 0 240 320" aria-hidden="true">
+      <defs>
+        <linearGradient id="fir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b8a62"/><stop offset="1" stop-color="#0b4a37"/></linearGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#ffe9a8" stop-opacity="0.9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="120" cy="30" r="34" fill="url(#halo)"/>
+      <rect x="108" y="288" width="24" height="26" rx="3" fill="#5a3a22"/>
+      <polygon points="120,175 25,292 215,292" fill="url(#fir)"/>
+      <polygon points="120,125 40,232 200,232" fill="url(#fir)"/>
+      <polygon points="120,80 55,172 185,172" fill="url(#fir)"/>
+      <polygon points="120,40 70,122 170,122" fill="url(#fir)"/>
+      <g fill="none" stroke="#ffd36b" stroke-width="2" stroke-linecap="round" opacity="0.9">
+        <path d="M78 118 Q120 138 162 118"/><path d="M62 168 Q120 192 178 168"/><path d="M48 226 Q120 256 192 226"/><path d="M34 286 Q120 318 206 286"/>
+      </g>
+      <g>
+        <circle class="tw" style="animation-delay:-0.2s" cx="95" cy="127" r="3.4" fill="#ff6b86"/>
+        <circle class="tw" style="animation-delay:-0.9s" cx="120" cy="134" r="3.4" fill="#ffd36b"/>
+        <circle class="tw" style="animation-delay:-1.4s" cx="145" cy="127" r="3.4" fill="#82d6ff"/>
+        <circle class="tw" style="animation-delay:-0.5s" cx="85" cy="180" r="3.4" fill="#82d6ff"/>
+        <circle class="tw" style="animation-delay:-1.1s" cx="120" cy="190" r="3.4" fill="#ff6b86"/>
+        <circle class="tw" style="animation-delay:-1.8s" cx="155" cy="180" r="3.4" fill="#ffd36b"/>
+        <circle class="tw" style="animation-delay:-0.3s" cx="70" cy="239" r="3.4" fill="#ffd36b"/>
+        <circle class="tw" style="animation-delay:-1.2s" cx="120" cy="251" r="3.4" fill="#82d6ff"/>
+        <circle class="tw" style="animation-delay:-0.7s" cx="170" cy="239" r="3.4" fill="#ff6b86"/>
+        <circle class="tw" style="animation-delay:-1.6s" cx="58" cy="298" r="3.4" fill="#ff6b86"/>
+        <circle class="tw" style="animation-delay:-0.4s" cx="182" cy="298" r="3.4" fill="#82d6ff"/>
+      </g>
+      <circle cx="84" cy="150" r="6" fill="#ff6b86"/><circle cx="158" cy="152" r="6" fill="#ffd36b"/>
+      <circle cx="70" cy="208" r="6.5" fill="#82d6ff"/><circle cx="172" cy="210" r="6.5" fill="#ff6b86"/>
+      <circle cx="52" cy="268" r="7" fill="#ffd36b"/><circle cx="190" cy="270" r="7" fill="#82d6ff"/>
+      <polygon class="star" points="120,14 124.1,24.3 135.2,25.1 126.7,32.2 129.4,42.9 120,37 110.6,42.9 113.3,32.2 104.8,25.1 115.9,24.3" fill="#ffe27a"/>
+    </svg>
+  </section>
+
+  <div class="toolbar rise" style="--d:5">
+    <label class="search" id="searchBox">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Поиск: RDM, штраф, парковка, 2.6" autocomplete="off" aria-label="Поиск по правилам">
+      <kbd>/</kbd>
+      <button class="clear" id="clear" type="button" aria-label="Очистить поиск">&times;</button>
+    </label>
+  </div>
+
+  <nav class="balls rise" style="--d:6" aria-label="Разделы правил"><div class="balls-in" id="balls"></div></nav>
+
+  <div class="frow rise" style="--d:7">
+    <span class="flabel">Что грозит</span>
+    <div class="seg" id="seg">
+      <i class="thumb" id="thumb"></i>
+      <button type="button" data-sev="all" aria-pressed="true">Все</button>
+      <button type="button" data-sev="mute" aria-pressed="false">Штраф</button>
+      <button type="button" data-sev="ban" aria-pressed="false">Бан</button>
+    </div>
+  </div>
+
+  <div class="subbar rise" style="--d:8">
+    <span id="status" aria-live="polite"></span>
+    <button class="link" id="expandAll" type="button">Развернуть все</button>
+  </div>
+
+  <main id="rules" class="intro"></main>
+
+  <footer>
+    <span id="fq">Остались вопросы? Обратитесь к администрации проекта.</span>
+    <span class="sign">С Новым годом!</span>
+    <span id="fed">Редакция от 9 декабря 2026</span>
+    <a class="link" id="tgFoot" href="https://t.me/MIRROR_RP2" target="_blank" rel="noopener">Наше сообщество в Telegram</a>
+  </footer>
+</div>
+
+<button class="totop" id="toTop" type="button" aria-label="Наверх">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 12 6-6 6 6M6 19l6-6 6 6"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var CATS = [
+    {"id": "base", "name": "Поведение и общение", "color": "#ff5c7a", "desc": "Оскорбления, угрозы, хулиганство и пропаганда."},
+    {"id": "pdd", "name": "ПДД и транспорт", "color": "#ffc861", "desc": "Правила дорожного движения и поведение за рулём."},
+    {"id": "green", "name": "Зелёные зоны", "color": "#5fd4a0", "desc": "Что нельзя делать в безопасных зонах."},
+    {"id": "crime", "name": "Оружие и уголовные нарушения", "color": "#6cc4ff", "desc": "Оружие, наркотики, убийства, разбой и телесные повреждения."},
+    {"id": "rp", "name": "RP-термины", "color": "#b794ff", "desc": "RDM, VDM, PG, MetaGaming и другие нарушения отыгровки."},
+    {"id": "skins", "name": "Скины и форма", "color": "#ff9a5c", "desc": "Что можно и нельзя носить."},
+    {"id": "police", "name": "Действия полиции", "color": "#ff6b86", "desc": "Кафф, тайзер, силовые меры и превышение полномочий."},
+    {"id": "court", "name": "Суд", "color": "#82d6ff", "desc": "Поведение в зале суда и обязанности судьи."},
+    {"id": "voice", "name": "Голосовой чат", "color": "#dfe8ff", "desc": "Правила общения в голосовом канале."},
+    {"id": "corrupt", "name": "Коррупция", "color": "#ffcd62", "desc": "Взятки, посредничество и сокрытие."},
+    {"id": "land", "name": "Частная территория", "color": "#7fe0c2", "desc": "Чужие дома, участки и экстренные службы."},
+    {"id": "admin", "name": "Администрация", "color": "#ff5c5c", "desc": "Уважение к администрации и разбирательствам."},
+    {"id": "arrest", "name": "Задержание и процедура", "color": "#9bd1ff", "desc": "Обязанности сотрудника при задержании, обыске и видеофиксации."},
+    {"id": "rob", "name": "Ограбления и вандализм", "color": "#ffb347", "desc": "Магазины, банки, сейфы и повреждение имущества."},
+    {"id": "copcrim", "name": "Полиция и криминал", "color": "#c792ea", "desc": "Связи с криминалом и поведение во время погонь."},
+    {"id": "kidnap", "name": "Похищения", "color": "#ff8fab", "desc": "Правила похищений и переговорщика."},
+    {"id": "misc", "name": "Прочие запреты", "color": "#a3e635", "desc": "Рейдерство, ПО, баги и прочее."},
+    {"id": "cuffs", "name": "Снятие наручников", "color": "#6ee7b7", "desc": "Отмычки и взлом наручников."},
+    {"id": "rights", "name": "Права граждан", "color": "#ffe9a8", "desc": "Гарантии и ответственность гос. служащих."}
+  ];
+  var SEV = { warn: 'Взыскание', mute: 'Штраф', kpz: 'КПЗ', ban: 'Бан', info: 'Без санкции' };
+  var RULES = [
+    {"c": "base", "n": "1.1", "t": "Оскорбления и буллинг", "x": "Оскорбления, буллинг, нарушение личного пространства. Уважайте других персонажей и не используйте оскорбления как способ отыгровки RP.", "p": "Предупреждение или штраф 5000€", "s": "warn mute"},
+    {"c": "base", "n": "1.2", "t": "Оскорбление сотрудника", "x": "Оскорбление сотрудника при исполнении служебных обязанностей.", "p": "Штраф 3500€", "s": "mute"},
+    {"c": "base", "n": "1.3", "t": "Оскорбление родственников", "x": "Оскорбления родственников.", "p": "7 суток", "s": "info"},
+    {"c": "base", "n": "1.4", "t": "Упоминание родственников", "x": "Упоминание родственников, а также любые высказывания в их сторону.", "p": "Штраф 8000€", "s": "mute"},
+    {"c": "base", "n": "1.5", "t": "Угрозы в реальной жизни", "x": "Угрозы жизни или здоровью в реальной жизни.", "p": "Штраф 6500€ / бан", "s": "mute ban"},
+    {"c": "base", "n": "1.6", "t": "Мелкое хулиганство", "x": "Мелкое хулиганство — оскорбительное приставание к гражданам, нецензурная брань в общественных местах, а также умышленные действия, нарушающие общественный порядок (поломка мелкого имущества, провокации).", "p": "Штраф 2000€", "s": "mute"},
+    {"c": "base", "n": "1.7", "t": "Хулиганство", "x": "Хулиганство — грубое нарушение общественного порядка с применением насилия, угрозой его применения или повреждением чужого имущества.", "p": "Штраф 5000€", "s": "mute"},
+    {"c": "base", "n": "1.8", "t": "Пропаганда и гимны", "x": "Пропаганда / Гимны — запрещено как-либо пропагандировать свои интересы, касающиеся политики (номера СВО считаются пропагандой), а также категорически запрещено включать гимны любых государств (как существующих, так и исторических / прекративших существование, исключений нет).", "p": "5 дней", "s": "ban"},
+    {"c": "pdd", "n": "2.1", "t": "Неправильная парковка", "x": "Неправильная парковка (не на парковках).", "p": "Штраф 4000€", "s": "mute"},
+    {"c": "pdd", "n": "2.2", "t": "Разворот в запрещённых местах", "x": "Разворот в запрещённых местах (мосты, тоннели и т.д.).", "p": "Штраф 3000€", "s": "mute"},
+    {"c": "pdd", "n": "2.3", "t": "Встречная полоса", "x": "Езда по встречной полосе (кроме разрешённых случаев).", "p": "Штраф 4000€", "s": "mute"},
+    {"c": "pdd", "n": "2.4", "t": "Невключённые фары", "x": "Невключённые фары в тёмное время суток / плохую видимость / за городом.", "p": "Штраф 3000€", "s": "mute"},
+    {"c": "pdd", "n": "2.5", "t": "Красный сигнал светофора", "x": "Проезд на красный сигнал светофора.", "p": "Автоматический штраф 100€", "s": "mute"},
+    {"c": "pdd", "n": "2.6", "t": "Значительное превышение скорости", "x": "Значительное превышение скорости (в городе 70км/ч, за городом до 120 км/ч).", "p": "Штраф 4000€ либо КПЗ 10 минут", "s": "mute kpz"},
+    {"c": "pdd", "n": "2.6.1", "t": "Превышение скорости и помехи", "x": "Превышение скорости (в городе 70км/ч, за городом до 120 км/ч), непропуск спецтранспорта/автобусов, создание помех при стоянке.", "p": "Штраф 2500€", "s": "mute"},
+    {"c": "pdd", "n": "2.6.2", "t": "ПДД: ДТП", "x": "Нарушение ПДД, повлекшее ДТП.", "p": "Штраф 5000€ / КПЗ 10 минут", "s": "mute kpz"},
+    {"c": "pdd", "n": "2.6.3", "t": "ПДД: травмы средней тяжести", "x": "Нарушение ПДД, повлекшее травмы средней тяжести.", "p": "Штраф 7000€ / КПЗ 20 минут", "s": "mute kpz"},
+    {"c": "pdd", "n": "2.6.4", "t": "ПДД: тяжкие травмы или смерть", "x": "Нарушение ПДД, повлекшее тяжкие травмы или смерть.", "p": "Штраф 8000€ / КПЗ 40 минут", "s": "mute kpz"},
+    {"c": "pdd", "n": "2.7", "t": "Объезд шлагбаума", "x": "Объезд шлагбаума на железнодорожном переезде.", "p": "Штраф 4000€", "s": "mute"},
+    {"c": "pdd", "n": "2.8", "t": "Поворотники и задний ход", "x": "Неиспользование поворотников / аварийки при движении задним ходом.", "p": "Штраф 5000€", "s": "mute"},
+    {"c": "pdd", "n": "2.9", "t": "Движение вне дорог", "x": "Движение вне дорог (поля, обочины и т.д.).", "p": "Штраф 3500€", "s": "mute"},
+    {"c": "pdd", "n": "2.10", "t": "Неосторожная езда", "x": "Неосторожная езда (виляние).", "p": "Штраф 2000€", "s": "mute"},
+    {"c": "pdd", "n": "2.11", "t": "Пешеходный переход", "x": "Не снижение скорости до 30 км/ч перед пешеходным переходом.", "p": "Штраф 1500€ (водитель) / 2500€ (пешеходы)", "s": "mute"},
+    {"c": "pdd", "n": "2.12", "t": "Круговое движение", "x": "Нарушение очерёдности на круговом движении.", "p": "Штраф 2000€", "s": "mute"},
+    {"c": "pdd", "n": "2.13", "t": "Обгон в запрещённых местах", "x": "Обгон в запрещённых местах (переходы, сплошная линия и т.д.).", "p": "Штраф 4000€", "s": "mute"},
+    {"c": "pdd", "n": "2.14", "t": "Побег с места ДТП", "x": "Побег с места ДТП.", "p": "Штраф 4000€", "s": "mute"},
+    {"c": "pdd", "n": "2.15", "t": "Мопеды и скутеры", "x": "Движение мопедов/скутеров не по крайней правой полосе или по автомагистрали.", "p": "Штраф 4000€", "s": "mute"},
+    {"c": "pdd", "n": "2.16", "t": "Сельхозтранспорт в городе", "x": "Сельскохозяйственный транспорт в городе.", "p": "Штраф 4000€ или бан до 1 суток", "s": "mute ban"},
+    {"c": "pdd", "n": "2.17", "t": "Игнорирование остановки в погоне", "x": "Игнорирование требования остановиться во время погони.", "p": "Штраф 3500€", "s": "mute"},
+    {"c": "pdd", "n": "2.18", "t": "Маячки без необходимости", "x": "Использование маячков без служебной необходимости.", "p": "Штраф 5000€", "s": "mute"},
+    {"c": "pdd", "n": "2.19", "t": "Автосервис во время погони", "x": "Заезд в Автосервис (Тюнинг) во время погони запрещён.", "p": "1 сутки", "s": "ban"},
+    {"c": "pdd", "n": "2.20", "t": "Езда без колёс", "x": "Езда без колёс запрещена. (От 3 отсутствующих колёс, и правило действует только вне RP-процесса.)", "p": "Штраф 2000€", "s": "mute"},
+    {"c": "pdd", "n": "2.21", "t": "Арендованный мопед с розыском", "x": "Езда на арендованном мопеде с розыском.", "p": "1 день", "s": "ban"},
+    {"c": "pdd", "n": "2.22", "t": "Игнорирование админ-кара", "x": "Игнорирование просьбы остановиться от администрации (Админ кар).", "p": "Бан 1-3 суток", "s": "ban"},
+    {"c": "pdd", "n": "2.23", "t": "Спецтранспорт без преимущества", "x": "Непредоставление преимущества спецтранспорту (скорая, полиция, пожарники) с включенными маячками.", "p": "Штраф 7000€ / КПЗ 15 минут", "s": "mute kpz"},
+    {"c": "pdd", "n": "2.24", "t": "Аварийная обстановка", "x": "Создание аварийной обстановки (принуждение других резко тормозить, маневрировать или уклоняться).", "p": "Штраф 5000€ / КПЗ 10 минут", "s": "mute kpz"},
+    {"c": "pdd", "n": "2.25", "t": "Громкая музыка в авто", "x": "Громкая музыка в авто — включение громкой музыки в автомобиле возле жилых домов, в людных местах или в ночное время, если это мешает другим игрокам.", "p": "Штраф 3000€", "s": "mute"},
+    {"c": "green", "n": "3.1", "t": "Оружие в руках в ЗЗ", "x": "Нахождение с оружием в руках в зелёной зоне. ИСКЛЮЧЕНИЕ: для гос. фракций.", "p": "1 день", "s": "ban"},
+    {"c": "green", "n": "3.2", "t": "Провокации и драки в ЗЗ", "x": "Провокация на конфликт, оскорбления, начинать драку в ЗЗ.", "p": "2 дня", "s": "ban"},
+    {"c": "green", "n": "3.3", "t": "Применение оружия в ЗЗ", "x": "Использование холодного/огнестрельного оружия в зелёной зоне.", "p": "От 1 дня до 7 дней", "s": "ban"},
+    {"c": "green", "n": "3.4", "t": "Маска в ЗЗ", "x": "Находиться в маске / скрывать лицо в ГЗ.", "p": "1 день", "s": "ban"},
+    {"c": "green", "n": "3.5", "t": "Пиротехника в ЗЗ", "x": "Использование пиротехники в зелёных зонах.", "p": "Перманентный бан", "s": "ban"},
+    {"c": "crime", "n": "4.1", "t": "Оружие без лицензии", "x": "Использование оружия без лицензии.", "p": "Штраф 3000€ / 10 минут КПЗ", "s": "mute kpz"},
+    {"c": "crime", "n": "4.2", "t": "Открытое ношение оружия", "x": "Открытое ношение оружия.", "p": "Штраф 5000€ / 15 минут КПЗ", "s": "mute kpz"},
+    {"c": "crime", "n": "4.3", "t": "Оружие в людном месте", "x": "Использование оружия в людном месте.", "p": "Штраф 7000€ / 15 минут КПЗ", "s": "mute kpz"},
+    {"c": "crime", "n": "4.4", "t": "Нападение на гос. служащего", "x": "Нападение на гос. служащего.", "p": "КПЗ 30 минут", "s": "kpz"},
+    {"c": "crime", "n": "4.5", "t": "Сопротивление задержанию с оружием", "x": "Использование огнестрельного оружия с целью сопротивления задержанию.", "p": "КПЗ 25 минут", "s": "kpz"},
+    {"c": "crime", "n": "4.6", "t": "Нелегальное холодное оружие", "x": "Хранение нелегального холодного оружия — хранение и ношение запрещённого оружия ближнего боя (кастеты, m9 bayonet, mathete, железная бита).", "p": "Штраф 3000€ + изъятие", "s": "mute"},
+    {"c": "crime", "n": "4.7", "t": "Нелегальное огнестрельное оружие", "x": "Хранение нелегального огнестрельного оружия — хранение любого огнестрельного оружия без действующей лицензии.", "p": "Штраф 5000€ + изъятие", "s": "mute"},
+    {"c": "crime", "n": "4.8", "t": "Хранение наркотиков", "x": "Хранение наркотических веществ — наличие при себе или в транспорте любых запрещённых наркотических средств.", "p": "КПЗ 15 минут + изъятие", "s": "kpz"},
+    {"c": "crime", "n": "4.9", "t": "Краденые вещи", "x": "Хранение украденных и краденых вещей — наличие при себе или сбыт предметов, полученных в результате кражи, ограбления или взлома.", "p": "Штраф 3000€ + изъятие вещей", "s": "mute"},
+    {"c": "crime", "n": "4.10", "t": "Сбыт наркотиков", "x": "Сбыт или продажа наркотиков — продажа, передача или покупка наркотических веществ у третьих лиц.", "p": "КПЗ 15 минут + изъятие", "s": "kpz"},
+    {"c": "crime", "n": "4.11", "t": "Сбыт оружия", "x": "Сбыт или продажа оружия — продажа, покупка или попытка торговли любым нелегальным оружием.", "p": "КПЗ 20 минут + изъятие", "s": "kpz"},
+    {"c": "crime", "n": "4.12", "t": "Убийство человека", "x": "Убийство человека — умышленное лишение жизни другого гражданина или гос. служащего.", "p": "КПЗ 25 минут", "s": "kpz"},
+    {"c": "crime", "n": "4.13", "t": "Вооружённый разбой", "x": "Вооружённый разбой — нападение с целью хищения чужого имущества (денег, вещей), совершённое с применением оружия или предметов, используемых в качестве оружия.", "p": "КПЗ 15 минут", "s": "kpz"},
+    {"c": "crime", "n": "4.14", "t": "Лёгкие телесные повреждения", "x": "Причинение лёгких телесных повреждений — нанесение побоев или лёгких травм (драка на кулаках, синяки, ссадины), не создающих угрозы для жизни.", "p": "Штраф 3000€", "s": "mute"},
+    {"c": "crime", "n": "4.15", "t": "Телесные повреждения средней тяжести", "x": "Причинение телесных повреждений средней тяжести — нанесение травм средней тяжести без применения огнестрельного оружия (удары битой, переломы, длительное лечение).", "p": "КПЗ 10 минут", "s": "kpz"},
+    {"c": "crime", "n": "4.16", "t": "Тяжкие телесные повреждения", "x": "Причинение тяжких телесных повреждений — нанесение опасных для жизни травм или увечий с применением оружия или предметов, используемых в качестве оружия.", "p": "КПЗ 15 минут", "s": "kpz"},
+    {"c": "rp", "n": "5.1", "t": "RDM", "x": "RDM (Random DeathMatch) — нанесение урона кому-либо без причины.", "p": "Бан 1-3 дня", "s": "ban"},
+    {"c": "rp", "n": "5.2", "t": "VDM", "x": "VDM (Vehicle DeathMatch) — нанесение урона транспортом.", "p": "Бан 1-2 дня либо штраф 8000€", "s": "mute ban"},
+    {"c": "rp", "n": "5.3", "t": "DM", "x": "DM (нападение без RP-причин), от 2 ударов.", "p": "Бан 1-7 дней либо 8000€ (в зависимости от тяжести)", "s": "mute ban"},
+    {"c": "rp", "n": "5.4", "t": "RK", "x": "RK (Revenge Kill) — мстить человеку на месте смерти.", "p": "Бан 1 день", "s": "ban"},
+    {"c": "rp", "n": "5.5", "t": "PG", "x": "PG (PowerGaming) — изображать из себя всемогущего и подобное.", "p": "Бан 3 дня", "s": "ban"},
+    {"c": "rp", "n": "5.6", "t": "Отсутствие Fear RP", "x": "Отсутствие Fear RP (отсутствие страха перед огнестрельным оружием).", "p": "Бан 2 дня либо штраф 6000€", "s": "mute ban"},
+    {"c": "rp", "n": "5.7", "t": "NRP", "x": "NRP (нереалистичное поведение).", "p": "Бан 1-10 дней (в зависимости от ситуации)", "s": "ban"},
+    {"c": "rp", "n": "5.8", "t": "Combat Logging", "x": "Combat Logging (выход из игры во время RP).", "p": "10 дней", "s": "ban"},
+    {"c": "rp", "n": "5.9", "t": "MetaGaming", "x": "MetaGaming.", "p": "Штраф 7500€ или бан 1 день", "s": "mute ban"},
+    {"c": "rp", "n": "5.10", "t": "Fail RP", "x": "Fail RP (Failure to RolePlay) — нереалистичное поведение, противоречащее логике и нормам реальной жизни.", "p": "Бан 3 дня", "s": "ban"},
+    {"c": "rp", "n": "5.11", "t": "CopBaiting", "x": "CopBaiting.", "p": "Бан 2 дня", "s": "ban"},
+    {"c": "rp", "n": "5.12", "t": "Убийство AFK-персонажа", "x": "Убийство AFK-персонажа.", "p": "Бан 2 дня", "s": "ban"},
+    {"c": "rp", "n": "5.13", "t": "NRP Inventory", "x": "NRP Inventory — использование игрового инвентаря в обход логики реальной жизни (например, нескольких автоматов, пиротехники; исключение: печеньки, какао, яблоки, энергетики).", "p": "Бан 1-3 дня", "s": "ban"},
+    {"c": "rp", "n": "5.14", "t": "DelayRP", "x": "DelayRP — намеренное затягивание RP-процесса без IC-причины (лимит на суд / досудебное — до 1 часа, на остальные RP-ситуации — до 20 минут).", "p": "Бан 1-2 дня", "s": "ban"},
+    {"c": "rp", "n": "5.15", "t": "NonRP Behavior", "x": "NonRP Behavior — обесценивание ценных вещей, например обесценивание автомобиля, то есть таран знаков, ломая свой автомобиль.", "p": "Бан 2 дня", "s": "ban"},
+    {"c": "rp", "n": "5.16", "t": "ERP", "x": "ERP (Erotic RolePlay) — отыгровка действий сексуального или эротического характера.", "p": "Бан 7 дней", "s": "ban"},
+    {"c": "rp", "n": "5.17", "t": "NonRP Heal", "x": "NonRP Heal — лечение без RP-отыгровок или прямо во время боя.", "p": "Бан 2 дня", "s": "ban"},
+    {"c": "rp", "n": "5.18", "t": "NonRP Cop", "x": "NonRP Cop — действия сотрудника полиции, нарушающие логику RP или правила гос. структур.", "p": "Бан 3 дня", "s": "ban"},
+    {"c": "rp", "n": "5.19", "t": "NonRP Drive", "x": "NonRP Drive — нереалистичное управление транспортным средством (на гиперкаре/суперкаре ехать по горам, езда на высокой скорости без колёс).", "p": "Бан 2 дня", "s": "ban"},
+    {"c": "rp", "n": "5.20", "t": "Combat Medic", "x": "Combat Medic — оказание медпомощи или поднятие игрока во время активной перестрелки.", "p": "Бан 2 дня", "s": "ban"},
+    {"c": "rp", "n": "5.21", "t": "DB (DriveBy)", "x": "DB (DriveBy) — сбивать на машине человека.", "p": "Бан 2 дня", "s": "ban"},
+    {"c": "rp", "n": "5.22", "t": "BH (BunnyHop)", "x": "BH (BunnyHop) — прыжки во время движения для уклонения от пуль или выстрелов тайзера.", "p": "Бан 3 дня", "s": "ban"},
+    {"c": "rp", "n": "5.23", "t": "TK (Team Kill)", "x": "TK (Team Kill) — нанесение урона или убийство участников своей фракции/команды.", "p": "Бан 2 дня", "s": "ban"},
+    {"c": "rp", "n": "5.24", "t": "SK (Spawn Kill)", "x": "SK (Spawn Kill) — убийство на месте появления персонажа.", "p": "Бан 2 дня", "s": "ban"},
+    {"c": "rp", "n": "5.25", "t": "Bypass Ban", "x": "Bypass Ban — обход блокировки аккаунта любыми способами.", "p": "Перманентный бан", "s": "ban"},
+    {"c": "rp", "n": "5.26", "t": "Bodyblock", "x": "Bodyblock — намеренное блокирование движения игрока или транспорта своим персонажем.", "p": "Бан 2 дня", "s": "ban"},
+    {"c": "rp", "n": "5.27", "t": "NonRP Cuff", "x": "NonRP Cuff — надевание наручников на бегу/во время активного передвижения, засчитывается как PowerGaming.", "p": "Бан 2 дня", "s": "ban"},
+    {"c": "skins", "n": "6.1", "t": "Оскорбительные и крупные скины", "x": "Оскорбительные скины, форма спецслужб для тех, кто не состоит во фракции, крупногабаритные скины.", "p": "Бан 2 дня", "s": "ban"},
+    {"c": "skins", "n": "6.2", "t": "Скины животных", "x": "Скины животных без правильной отыгровки.", "p": "Бан 5 дней", "s": "ban"},
+    {"c": "skins", "n": "6.3", "t": "Политическая символика", "x": "Скины с политической символикой, флагами и прочим.", "p": "Перманентный бан", "s": "ban"},
+    {"c": "skins", "n": "6.4", "t": "Символика на форме спецслужб", "x": "Спец. службы и их формы — запрещено носить формы с какими-либо флагами / символами / позначками / гербами (исключение: украинский флаг, символы, позначки).", "p": "—", "s": "info"},
+    {"c": "police", "n": "7.1", "t": "Кафф без причины", "x": "Кафф без RP-причины.", "p": "Бан 1 день", "s": "ban"},
+    {"c": "police", "n": "7.2", "t": "Планшет без оснований", "x": "Просмотр планшета для проверки без оснований.", "p": "Бан 1 день", "s": "ban"},
+    {"c": "police", "n": "7.3", "t": "Кафф ради мести", "x": "Кафф ради мести/троллинга.", "p": "Бан 3 дня", "s": "ban"},
+    {"c": "police", "n": "7.4", "t": "Тайзер без причины", "x": "Использование тайзера без RP-причин.", "p": "6 часов - 2 дня", "s": "ban"},
+    {"c": "police", "n": "7.5", "t": "Тайзер в зелёной зоне", "x": "Использование тайзера в green zone без причин.", "p": "Бан 1-2 дня", "s": "ban"},
+    {"c": "police", "n": "7.6", "t": "Лишнее применение силы", "x": "Применение силы без необходимости.", "p": "6000€ либо 1 день бана", "s": "mute ban"},
+    {"c": "police", "n": "7.7", "t": "Грабёж со стороны полиции", "x": "Полицейский не имеет права грабить, а также совершать преступление за гражданского.", "p": "Снятие с должности", "s": "warn"},
+    {"c": "police", "n": "7.8", "t": "Превышение полномочий", "x": "Превышение должностных полномочий.", "p": "КПЗ 35 минут / снятие с должности", "s": "warn kpz"},
+    {"c": "police", "n": "7.9", "t": "Неподчинение гос. сотруднику", "x": "Неподчинение законному требованию от гос. сотрудника.", "p": "Штраф 4000€ / КПЗ 10 минут", "s": "mute kpz"},
+    {"c": "court", "n": "8.1", "t": "Давление на судью, офицера, адвоката", "x": "Давление на судью/офицера/адвоката.", "p": "Штраф 3000€ / КПЗ 10 минут", "s": "mute kpz"},
+    {"c": "court", "n": "8.2", "t": "Покрывательство судьёй", "x": "Покрывательство знакомых или друзей судьёй.", "p": "Снятие с должности", "s": "warn"},
+    {"c": "court", "n": "8.3", "t": "Халатность судьи", "x": "Халатность со стороны судьи.", "p": "Штраф 3000€", "s": "mute"},
+    {"c": "court", "n": "8.4", "t": "Судейские полномочия в личных целях", "x": "Использование судейских полномочий в личных целях.", "p": "Снятие с должности", "s": "warn"},
+    {"c": "court", "n": "8.5", "t": "Неадекватное поведение в суде", "x": "Неадекватное поведение в зале суда.", "p": "Штраф 5000€ / КПЗ 15 минут", "s": "mute kpz"},
+    {"c": "court", "n": "8.6", "t": "Перебивание судьи или адвоката", "x": "Перебивание судьи/адвоката.", "p": "Штраф 6000€ / КПЗ 10 минут", "s": "mute kpz"},
+    {"c": "court", "n": "8.7", "t": "Игнорирование решения суда", "x": "Игнорирование решения суда.", "p": "Бан 1 день", "s": "ban"},
+    {"c": "court", "n": "8.8", "t": "Замечание охраны суда", "x": "Игнорирование RP-замечания охраны суда.", "p": "Бан 1 день", "s": "ban"},
+    {"c": "court", "n": "8.9", "t": "Кафф в суде без причин", "x": "Кафф без RP-причин.", "p": "Бан 1 день", "s": "ban"},
+    {"c": "court", "n": "8.10", "t": "Кто может находиться в зале суда", "x": "Находиться на территории зала суда могут только адвокаты, прокуроры, судьи, офицеры, задержанные и свидетели.", "p": "КПЗ 10 минут", "s": "kpz"},
+    {"c": "court", "n": "8.11", "t": "Неявка судьи", "x": "Неявка судьи на судебное заседание. (В случае отсутствия или прибытия судьи с задержкой, судебный процесс отменяется, а конечное наказание для задержанного автоматически составляет 10 минут КПЗ.)", "p": "КПЗ 10 минут", "s": "kpz"},
+    {"c": "court", "n": "8.12", "t": "Помеха судебному процессу", "x": "Помеха судебному процессу — попытки сорвать заседание, шумы, несанкционированное перемещение по залу суда или выкрики без разрешения судьи.", "p": "Штраф 4000€", "s": "mute"},
+    {"c": "court", "n": "8.13", "t": "Некомпетентность должностного лица", "x": "Некомпетентность должностного лица — грубое незнание законов, регламентов или халатное исполнение своих обязанностей сотрудником гос. структур, повлекшее нарушение прав граждан.", "p": "Выговор + 5000€", "s": "warn mute"},
+    {"c": "court", "n": "8.14", "t": "Отказ от дачи показаний", "x": "Отказ от дачи показаний — уклонение или прямое чёткое требование отказаться от дачи показаний судье или следственным органам (за исключением использования права хранить молчание на этапе первичного допроса).", "p": "КПЗ 10 минут", "s": "kpz"},
+    {"c": "court", "n": "8.15", "t": "Ложные показания", "x": "Ложные показания — умышленный обман суда или следствия, дача заведомо ложной информации или подделка фактов во время процесса.", "p": "КПЗ 15 минут", "s": "kpz"},
+    {"c": "court", "n": "8.16", "t": "Неуважение к суду", "x": "Неуважение к суду — оскорбления участников процесса, неадекватное поведение, крики или нецензурная лексика во время судебного заседания.", "p": "Штраф 3000€ / +10 минут к текущему сроку КПЗ", "s": "mute kpz"},
+    {"c": "court", "n": "8.17", "t": "Помеха судебному процессу (2)", "x": "Помеха судебному процессу — попытки сорвать заседание, шумы, передвижения по залу без разрешения или выкрики с места.", "p": "Штраф 6000€", "s": "mute"},
+    {"c": "voice", "n": "9.1", "t": "ПО для изменения голоса", "x": "Использование ПО для изменения голоса.", "p": "Бан 5 дней", "s": "ban"},
+    {"c": "voice", "n": "9.2", "t": "Посторонние звуки и музыка", "x": "Посторонние громкие звуки, музыка без согласия.", "p": "Бан 3 дня", "s": "ban"},
+    {"c": "voice", "n": "9.3", "t": "Перебивание и шум в войсе", "x": "Перебивание, создание шума в голосовом чате.", "p": "Бан 2 дня", "s": "ban"},
+    {"c": "corrupt", "n": "10.1", "t": "Предложение взятки", "x": "Предложение взятки.", "p": "Штраф от 4000–16000€", "s": "mute"},
+    {"c": "corrupt", "n": "10.2", "t": "Принятие взятки", "x": "Принятие взятки.", "p": "Штраф 5500€ → снятие с должности", "s": "warn mute"},
+    {"c": "corrupt", "n": "10.3", "t": "Посредничество в коррупции", "x": "Посредничество в коррупционных действиях.", "p": "Штраф 4000€ → снятие с должности", "s": "warn mute"},
+    {"c": "corrupt", "n": "10.4", "t": "Сокрытие коррупции", "x": "Сокрытие коррупции.", "p": "Штраф 5000€", "s": "mute"},
+    {"c": "land", "n": "11.1", "t": "Присвоение чужой территории", "x": "Незаконное присвоение чужой территории.", "p": "КПЗ 10 минут", "s": "kpz"},
+    {"c": "land", "n": "11.2", "t": "Проникновение на чужую территорию", "x": "Проникновение на чужую присвоенную территорию.", "p": "Предупреждение → штраф 4500€", "s": "warn mute"},
+    {"c": "land", "n": "11.3", "t": "Отказ покинуть территорию", "x": "Отказ покинуть территорию чужого дома по требованию владельца или полиции.", "p": "Штраф 5000€ / 15 минут КПЗ", "s": "mute kpz"},
+    {"c": "land", "n": "11.4", "t": "Стрельба из частного дома", "x": "Ведение стрельбы с территории частного дома по прохожим или проезжающему транспорту.", "p": "КПЗ 25 минут", "s": "kpz"},
+    {"c": "land", "n": "11.5", "t": "Парковка на частной территории", "x": "Парковка личного или рабочего транспорта на частной территории дома без согласия владельца.", "p": "Штраф 6000€", "s": "mute"},
+    {"c": "land", "n": "11.6", "t": "Помеха экстренным службам", "x": "Препятствование действиям экстренных служб.", "p": "Штраф 4500€", "s": "mute"},
+    {"c": "admin", "n": "12.1", "t": "Оскорбление администрации", "x": "Оскорбление администрации — мат, хамство и оскорбления админа в OOC / войсе / Discord / Telegram / чатах проекта.", "p": "3 дня", "s": "ban"},
+    {"c": "admin", "n": "12.2", "t": "Оскорбление родных администрации", "x": "Оскорбление родных администрации — любые прямые или завуалированные упоминания, оскорбления и затрагивание родителей, родственников или близких людей администратора в OOC-чате, войсе, Discord или Telegram, чатах проекта.", "p": "10 дней", "s": "ban"},
+    {"c": "admin", "n": "12.3", "t": "Неуважение и помеха работе", "x": "Неуважение и помеха работе — перебивание, хамство, провокации.", "p": "От 1 до 3 дней", "s": "ban"},
+    {"c": "admin", "n": "12.4", "t": "Неподчинение администрации", "x": "Неподчинение требованиям администрации — игнорирование или прямой отказ выполнять законные OOC-указания администратора (например, прекратить NonRP действия, предоставить откат, сменить NonRP скин).", "p": "От 2 до 4 дней", "s": "ban"},
+    {"c": "admin", "n": "12.5", "t": "Угрозы администрации", "x": "Угрозы в адрес администрации — угрозы расправой в реале, доксом, деаноном или вредом серверу.", "p": "От 14 дней до ЧСП", "s": "ban"},
+    {"c": "admin", "n": "12.6", "t": "Обман администрации", "x": "Обман администрации — ложь, скрытие фактов или подделка доказательств (скринов / откатов).", "p": "10 дней", "s": "ban"},
+    {"c": "admin", "n": "12.7", "t": "Вмешательство в разборки", "x": "Вмешательство в разборки — помехи третьих лиц проведению админ-разборок (стрельба, влезание в диалог).", "p": "От 3 до 7 дней", "s": "ban"},
+    {"c": "admin", "n": "12.8", "t": "Выход во время разбирательства", "x": "Выход с игры во время разбирательства с администрацией.", "p": "15 дней", "s": "ban"},
+    {"c": "arrest", "n": "13.1", "t": "Непредставление сотрудника", "x": "Непредставление (имя, звание, подразделение).", "p": "Штраф 1500€", "s": "mute"},
+    {"c": "arrest", "n": "13.2", "t": "Нет видеофиксации задержания", "x": "Отсутствие видеофиксации задержания.", "p": "Штраф 2500€", "s": "mute"},
+    {"c": "arrest", "n": "13.3", "t": "Неразъяснение прав (Миранда)", "x": "Неразъяснение прав (Миранда).", "p": "Штраф 4500€", "s": "mute"},
+    {"c": "arrest", "n": "13.4", "t": "Нет описания состава преступления", "x": "Отсутствие описания состава преступления. Состав преступления: 1. дата и время задержания; 2. кто задержал; 3. обстоятельства задержания; 4-5. какие статьи были нарушены.", "p": "Штраф 2500€", "s": "mute"},
+    {"c": "arrest", "n": "13.5", "t": "Неоглашение статей", "x": "Неоглашение статей задержанному.", "p": "Штраф 3500€", "s": "mute"},
+    {"c": "arrest", "n": "13.6", "t": "Порядок задержания", "x": "Задержание начинается с момента надевания наручников на гражданина. Сотрудник полиции обязан сразу после надевания наручников предъявить служебное удостоверение. Зачтение правила Миранды (прав задержанного) должно происходить строго до посадки гражданина в служебный автомобиль. Посадка в авто без зачтения Миранды является процессуальным нарушением (выговор / штраф сотруднику, но процесс не останавливается). Первичный обыск на месте задержания запрещён. Задержанный сразу транспортируется в здание суда / временную камеру.", "p": "Нарушение: выговор / штраф сотруднику", "s": "warn mute"},
+    {"c": "arrest", "n": "13.7", "t": "Оказание медицинской помощи", "x": "Если у задержанного критический уровень здоровья (ранен, тяжело пострадал), сотрудник обязан оказать первую помощь на месте или вызвать медиков. Транспортировка тяжелораненого гражданина без оказания помощи запрещена.", "p": "Оказание помощи обязательно", "s": "info"},
+    {"c": "arrest", "n": "13.8", "t": "Права задержанного и заседание суда", "x": "После доставки задержанного во временную камеру суда ему предоставляется право на 1 телефонный звонок продолжительностью до 3 минут. На приезд адвоката выделяется ровно 5 минут с момента вызова. Если адвокат не приехал или не ответил, задержанный защищает свои права на суде самостоятельно. В случае прибытия адвоката им с задержанным выделяется до 10 минут на конфиденциальную беседу перед заседанием. Обыск гражданина проводится исключительно в здании суда / временной камере в присутствии судьи или адвоката. При обыске изымается весь нелегал (огнестрельное, колюще-режущее оружие, взрывчатка). Ограничений по полу персонажа при обыске нет. Посадка в КПЗ осуществляется строго после завершения судебного процесса / вынесения приговора либо если судья не прибыл (10 минут).", "p": "Соблюдение процедуры", "s": "info"},
+    {"c": "arrest", "n": "13.9", "t": "Видеофиксация (боди-камера)", "x": "Сотрудник обязан вести непрерывную видеозапись с момента начала задержания и до посадки в КПЗ. Срок хранения видеофиксации составляет 72 часа. Запись с дефектами (нет звука, битый файл, низкое качество) признаётся недействительной («сломанная боди-камера»). При отсутствии видеозаписи сотрудник получает дисциплинарный выговор в личное дело и штраф. Нарушения сотрудников не отменяют арест задержанного, если его вина была доказана.", "p": "Выговор в личное дело + штраф сотруднику", "s": "warn mute"},
+    {"c": "rob", "n": "14.1", "t": "Ограбление магазина", "x": "Ограбление магазина.", "p": "Штраф 6500$ или КПЗ", "s": "mute kpz"},
+    {"c": "rob", "n": "14.2", "t": "Ограбление заправки", "x": "Ограбление заправки.", "p": "Штраф 6500$ или КПЗ", "s": "mute kpz"},
+    {"c": "rob", "n": "14.3", "t": "Ограбление ювелирного магазина", "x": "Ограбление ювелирного магазина.", "p": "КПЗ 25 минут", "s": "kpz"},
+    {"c": "rob", "n": "14.4", "t": "Ограбление сейфа", "x": "Ограбление сейфа.", "p": "КПЗ 10 минут", "s": "kpz"},
+    {"c": "rob", "n": "14.5", "t": "Ограбление контейнера", "x": "Ограбление контейнера.", "p": "КПЗ 30 минут", "s": "kpz"},
+    {"c": "rob", "n": "14.6", "t": "Ограбление банка", "x": "Ограбление банка.", "p": "КПЗ", "s": "kpz"},
+    {"c": "rob", "n": "14.7", "t": "Ограбление торгового автомата", "x": "Ограбление торгового автомата.", "p": "Штраф 3000€", "s": "mute"},
+    {"c": "rob", "n": "14.8", "t": "Вандализм", "x": "Вандализм — умышленное повреждение или уничтожение имущества.", "p": "Штраф 3500€", "s": "mute"},
+    {"c": "copcrim", "n": "15.1", "t": "Служебное место", "x": "Гражданскому запрещено садиться [на охраняемое / служебное место].", "p": "1 день", "s": "ban"},
+    {"c": "copcrim", "n": "15.2", "t": "Контакты полиции с криминалом", "x": "Сотрудникам полиции запрещается иметь какие-либо контакты, договорённости или сотрудничество с криминальными фракциями и обычными криминальными лицами. ИСКЛЮЧЕНИЕ: НЕТ.", "p": "1-3 дня", "s": "ban"},
+    {"c": "copcrim", "n": "15.3", "t": "Помощь гражданских полиции", "x": "Гражданским лицам запрещается оказывать содействие сотрудникам правоохранительных органов.", "p": "5 дней", "s": "ban"},
+    {"c": "copcrim", "n": "15.4", "t": "Совместные действия с криминалом", "x": "Запрещено совместно с криминальными лицами участвовать в перестрелках, погонях и других RP-ситуациях против третьих лиц.", "p": "2-4 дня", "s": "ban"},
+    {"c": "copcrim", "n": "15.5", "t": "Посадка в погоне", "x": "Запрещается во время погони садиться в транспортное средство к человеку, который не находится в розыске.", "p": "1-3 дня", "s": "ban"},
+    {"c": "kidnap", "n": "16.1", "t": "Минимум двое похитителей", "x": "Похищение осуществляется от двух человек, не менее!", "p": "Бан от 6 часов до 1 дня, по ситуации", "s": "ban"},
+    {"c": "kidnap", "n": "16.2", "t": "Переговорщик не вызван", "x": "Не был вызван переговорщик на место похищения.", "p": "Бан от 6 часов до 2 дней", "s": "ban"},
+    {"c": "kidnap", "n": "16.3", "t": "Требования к похищенному", "x": "Запрещено требовать что-либо у похищенного человека.", "p": "Бан от 6 часов до 1 дня", "s": "ban"},
+    {"c": "kidnap", "n": "16.4", "t": "Похищение переговорщика", "x": "Запрещено похищать самого переговорщика.", "p": "Бан от 6 часов до 3 дней", "s": "ban"},
+    {"c": "kidnap", "n": "16.5", "t": "Похищения в зелёных зонах", "x": "Запрещено совершать похищения в Зелёных Зонах (Green Zone).", "p": "Бан от 6 часов до 3 дней", "s": "ban"},
+    {"c": "kidnap", "n": "16.6", "t": "Время на приезд переговорщика", "x": "На приезд переговорщика даётся 5 минут (после истечения времени с ним можно делать что угодно).", "p": "Соблюдение таймингов", "s": "info"},
+    {"c": "kidnap", "n": "16.7", "t": "Похищение против воли", "x": "Похищение человека против его воли (посадить человека в машину против его воли считается уже похищением).", "p": "КПЗ 15 минут + 6000€ (пострадавшему)", "s": "mute kpz"},
+    {"c": "kidnap", "n": "16.8", "t": "Попытка похищения", "x": "Попытка похищения человека против его воли.", "p": "КПЗ 10 минут + 4500€", "s": "mute kpz"},
+    {"c": "misc", "n": "17.1", "t": "Рейдерство", "x": "Рейдерство (закидывание гранат/C4 на машины или по территории для нанесения урона).", "p": "Перманентный бан", "s": "ban"},
+    {"c": "misc", "n": "17.2", "t": "Спам и реклама", "x": "Спам в чате, массовые приглашения в группы и т.д., реклама стороннего сервера.", "p": "Перманентный бан", "s": "ban"},
+    {"c": "misc", "n": "17.3", "t": "Запрещённое ПО", "x": "Использование запрещённого ПО для получения преимущества.", "p": "Перманентный бан", "s": "ban"},
+    {"c": "misc", "n": "17.4", "t": "Bug Abuse", "x": "Bug Abuse.", "p": "Бан от 1 до 7 дней", "s": "ban"},
+    {"c": "misc", "n": "17.5", "t": "Радар без разрешения", "x": "Использование радара без разрешения администрации.", "p": "2 дня", "s": "ban"},
+    {"c": "misc", "n": "17.6", "t": "Неоплата штрафа", "x": "Неоплата штрафа.", "p": "За каждые неоплаченные 1к = 1 минута КПЗ", "s": "kpz"},
+    {"c": "misc", "n": "17.7", "t": "Игра без войса", "x": "Игра без войса (неподтверждённый аккаунт либо из стран с ограничением на войс).", "p": "Сначала кик, потом перманентный бан", "s": "ban"},
+    {"c": "misc", "n": "17.8", "t": "Труднодоступные места", "x": "Труднодоступные места. Труднодоступными считаются крыши, не обозначенные как руфер-зоны, столбы, светофоры и т. д.", "p": "Кик → бан 1 день", "s": "ban"},
+    {"c": "misc", "n": "17.9", "t": "Работа без фракций", "x": "Работа без фракций.", "p": "3 дня", "s": "ban"},
+    {"c": "cuffs", "n": "18.1", "t": "Во время перестрелки или погони", "x": "Снятие / попытка снятия наручников отмычками с другого игрока во время активной перестрелки или погони.", "p": "4 дня бана", "s": "ban"},
+    {"c": "cuffs", "n": "18.2", "t": "В ПД, суде или КПЗ", "x": "Снятие / попытка снятия наручников отмычкой с задержанного прямо в здании ПД, зале суда или КПЗ.", "p": "7 дней бана", "s": "ban"},
+    {"c": "cuffs", "n": "18.3", "t": "В служебном авто полиции", "x": "Снятие / попытка снятия наручников с игрока отмычкой, находящегося внутри служебного автомобиля полиции.", "p": "2 дня бана", "s": "ban"},
+    {"c": "cuffs", "n": "18.4", "t": "Во время процессуальных действий", "x": "Снятие / попытка снятия наручников отмычкой с игрока во время проведения процессуальных действий (обыск, допрос).", "p": "3 дня бана", "s": "ban"},
+    {"c": "cuffs", "n": "18.5", "t": "Без отыгровки", "x": "Снятие / попытка снятия наручников отмычкой без отыгровки или процесса взлома.", "p": "5 дней бана", "s": "ban"},
+    {"c": "cuffs", "n": "18.6", "t": "В зелёной зоне", "x": "Снятие / попытка снятия наручников с игрока на территории Зелёной Зоны (ЗЗ).", "p": "7 дней бана", "s": "ban"},
+    {"c": "cuffs", "n": "18.7", "t": "Через текстуры", "x": "Снятие наручников через текстуры / объекты — снятие наручников через стены, двери или любые другие текстуры и объекты.", "p": "4 дня бана", "s": "ban"},
+    {"c": "cuffs", "n": "18.8", "t": "В тяжело раненом состоянии", "x": "Снятие наручников в тяжело раненом состоянии — снятие наручников с игрока, находящегося в стадии нока (тяжёлого ранения).", "p": "3 дня бана", "s": "ban"},
+    {"c": "cuffs", "n": "18.9", "t": "В воде", "x": "Взлом наручников в воде — взлом или снятие наручников во время плавания или нахождения в воде.", "p": "3 дня бана", "s": "ban"},
+    {"c": "rights", "n": "19.1", "t": "Право на жизнь, свободу и перемещение", "x": "Право на жизнь, свободу и перемещение — каждый имеет право на жизнь, личную неприкосновенность и свободное перемещение по городу.", "p": "За нарушение: штраф 5000€", "s": "mute"},
+    {"c": "rights", "n": "19.2", "t": "Право на защиту и правовую помощь", "x": "Право на защиту и правовую помощь — каждый задержанный имеет право на 1 телефонный звонок (или уведомление родных), право хранить молчание, а также право на адвоката до начала допроса или оформления.", "p": "Со стороны гос. служащих: выговор в личное дело + штраф 8000€", "s": "warn mute"},
+    {"c": "rights", "n": "19.3", "t": "Право на уважение, личную жизнь и имущество", "x": "Право на уважение, личную жизнь и имущество — запрещены несанкционированные обыски, проникновение в частную собственность или вмешательство в личную жизнь без законных оснований / ордера.", "p": "Со стороны гос. служащих: выговор в личное дело + 4500€", "s": "warn mute"},
+    {"c": "rights", "n": "19.4", "t": "Свобода слова и личного мнения", "x": "Свобода слова и личного мнения — граждане имеют право свободно выражать своё мнение и использовать интернет без цензуры, если это не нарушает другие статьи.", "p": "За ограничение: штраф 3000€", "s": "mute"},
+    {"c": "rights", "n": "19.5", "t": "Право на брак и участие в выборах", "x": "Право на брак и участие в выборах — каждый имеет право на добровольное вступление в брак, а также на участие в государственных референдумах и опросах.", "p": "За препятствование: штраф 4500€", "s": "mute"},
+    {"c": "rights", "n": "19.6", "t": "Презумпция невиновности", "x": "Презумпция невиновности — человек считается невиновным, пока его вина не доказана сотрудниками полиции / судом. Все сомнения трактуются в пользу гражданина.", "p": "Со стороны гос. служащих: выговор в личное дело + 6500€", "s": "warn mute"},
+    {"c": "rights", "n": "19.7", "t": "Право на медицинскую помощь", "x": "Право на медицинскую помощь — каждый человек (включая задержанных и преступников) имеет право на получение первой медицинской помощи при ранении или ухудшении самочувствия.", "p": "За отказ: штраф 4000€", "s": "mute"},
+    {"c": "rights", "n": "19.8", "t": "Право на честный и открытый суд", "x": "Право на честный и открытый суд — каждый гражданин имеет право обжаловать действия полиции и требовать открытого судебного разбирательства с предоставлением доказательств его вины (видеофиксации).", "p": "—", "s": "info"},
+    {"c": "rights", "n": "19.9", "t": "Запрет на пытки и жестокое обращение", "x": "Запрет на пытки и жестокое обращение — запрещено применять физическое насилие, пытки, а также унизительные действия по отношению к задержанным или гражданским.", "p": "Со стороны гос. служащих: выговор в личное дело + 8000€", "s": "warn mute"},
+    {"c": "rights", "n": "19.10", "t": "Право на труд и предпринимательство", "x": "Право на труд и предпринимательство — каждый гражданин имеет право свободно выбирать профессию и устраиваться на любую доступную работу без незаконных помех от третьих лиц или власти (при условии, что нет ЧСФ).", "p": "За препятствование: штраф 6000€", "s": "mute"}
+  ];
+
+  /* Взыскание, КПЗ и прочее считаем штрафом */
+  RULES.forEach(function (r) {
+    var out = [];
+    r.s.split(' ').forEach(function (k) {
+      if (k === 'warn' || k === 'kpz') k = 'mute';
+      if (out.indexOf(k) === -1) out.push(k);
+    });
+    r.s = out.join(' ');
+  });
+
+  var catName = {}, catIndex = {}, counters = {};
+  CATS.forEach(function (c, i) { catName[c.id] = c.name; catIndex[c.id] = i; });
+  RULES.forEach(function (r) {
+    counters[r.c] = (counters[r.c] || 0) + 1;
+    r.n = '§' + r.n;
+    r.id = 'r-' + (catIndex[r.c] + 1) + '-' + counters[r.c];
+  });
+
+  function plural(n, f) {
+    n = Math.abs(n) % 100;
+    var n1 = n % 10;
+    if (n > 10 && n < 20) return f[2];
+    if (n1 > 1 && n1 < 5) return f[1];
+    if (n1 === 1) return f[0];
+    return f[2];
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function norm(s) { return String(s).toLowerCase().replace(/ё/g, 'е'); }
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EASE = 'cubic-bezier(0.22, 0.8, 0.24, 1)';
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ---------- Toast ---------- */
+  var toastEl = $('toast'), toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- Scene: stars, forest, bokeh ---------- */
+  function shadows(n, maxY, alpha) {
+    var a = [];
+    for (var i = 0; i < n; i++) {
+      a.push((Math.random() * 100).toFixed(1) + 'vw ' + (Math.random() * maxY).toFixed(1) + 'vh 0 rgba(255,255,255,' + (alpha * (0.4 + Math.random() * 0.6)).toFixed(2) + ')');
+    }
+    return a.join(',');
+  }
+  $('stars1').style.boxShadow = shadows(110, 70, 0.8);
+  $('stars2').style.boxShadow = shadows(45, 62, 1);
+
+  function treesPath(rand, count, minH, maxH, H) {
+    var d = '', step = 1440 / count;
+    for (var i = 0; i < count; i++) {
+      var x = i * step + rand() * step * 0.9;
+      var th = minH + rand() * (maxH - minH), hw = th * 0.2;
+      for (var k = 0; k < 3; k++) {
+        var top = H - th + k * th * 0.27, bot = top + th * 0.5, w = hw * (0.55 + 0.3 * k);
+        d += 'M' + x.toFixed(1) + ' ' + top.toFixed(1) + 'L' + (x + w).toFixed(1) + ' ' + bot.toFixed(1) + 'L' + (x - w).toFixed(1) + ' ' + bot.toFixed(1) + 'Z';
+      }
+    }
+    return d;
+  }
+  var r1 = rng(7);
+  $('forest').innerHTML =
+    '<defs><linearGradient id="snowg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf4fd"/><stop offset="1" stop-color="#a7c4e0"/></linearGradient></defs>' +
+    '<path d="' + treesPath(r1, 30, 110, 190, 320) + '" fill="#0d2a4d"/>' +
+    '<path d="' + treesPath(r1, 15, 170, 270, 320) + '" fill="#071a33"/>' +
+    '<path d="M0 320L0 302C240 286 420 308 720 296S1200 284 1440 300L1440 320Z" fill="url(#snowg)"/>';
+
+  (function () {
+    var cols = ['#ff5c7a', '#ffc861', '#5fd4a0', '#6cc4ff', '#b794ff'], html = '', r = rng(21);
+    for (var i = 0; i < 10; i++) {
+      var s = 14 + r() * 36;
+      html += '<i style="left:' + (r() * 100).toFixed(1) + 'vw;bottom:' + (2 + r() * 38).toFixed(1) + 'vh;width:' + s.toFixed(0) + 'px;height:' + s.toFixed(0) + 'px;background:' + cols[i % cols.length] + ';animation-duration:' + (7 + r() * 9).toFixed(1) + 's;animation-delay:-' + (r() * 8).toFixed(1) + 's"></i>';
+    }
+    $('bokeh').innerHTML = html;
+  })();
+
+  /* ---------- Garland ---------- */
+  function drawGarland() {
+    var g = $('garland'), w = Math.max(g.clientWidth, 300), n = Math.max(2, Math.round(w / 230)), seg = w / n, sag = 26;
+    var cols = ['#ff5c7a', '#ffc861', '#5fd4a0', '#6cc4ff', '#b794ff'], wire = 'M0 2', bulbs = '', idx = 0;
+    for (var i = 0; i < n; i++) {
+      var x0 = i * seg, x1 = x0 + seg, cx = x0 + seg / 2, cy = 2 + sag * 2;
+      wire += 'Q' + cx.toFixed(1) + ' ' + cy + ' ' + x1.toFixed(1) + ' 2';
+      for (var j = 1; j < 7; j++) {
+        var t = j / 7, u = 1 - t;
+        var px = u * u * x0 + 2 * u * t * cx + t * t * x1;
+        var py = u * u * 2 + 2 * u * t * cy + t * t * 2;
+        var col = cols[idx % cols.length];
+        bulbs += '<g class="b" style="animation-delay:-' + ((idx * 0.37) % 2.6).toFixed(2) + 's">' +
+          '<circle cx="' + px.toFixed(1) + '" cy="' + (py + 12).toFixed(1) + '" r="11" fill="' + col + '" opacity="0.22"/>' +
+          '<rect x="' + (px - 2).toFixed(1) + '" y="' + (py - 1).toFixed(1) + '" width="4" height="5" rx="1" fill="#9aa8c4"/>' +
+          '<ellipse cx="' + px.toFixed(1) + '" cy="' + (py + 10).toFixed(1) + '" rx="4.5" ry="6.5" fill="' + col + '"/></g>';
+        idx++;
+      }
+    }
+    g.innerHTML = '<svg width="' + w + '" height="64" viewBox="0 0 ' + w + ' 64"><path d="' + wire + '" fill="none" stroke="rgba(190,210,240,0.5)" stroke-width="1.5"/>' + bulbs + '</svg>';
+  }
+  drawGarland();
+
+  /* ---------- Meta ---------- */
+  function renderMeta() {
+    var u = UI[L];
+    $('meta').innerHTML =
+      '<li>' + RULES.length + ' ' + plural(RULES.length, u.rules) + '</li>' +
+      '<li>' + CATS.length + ' ' + plural(CATS.length, u.sect) + '</li>' +
+      '<li>' + u.upd + '</li>';
+  }
+
+  /* ---------- Build filters and rules (once) ---------- */
+  var rulesEl = $('rules'), ballsEl = $('balls'), qEl = $('q'), searchBox = $('searchBox'), statusEl = $('status');
+  var expandBtn = $('expandAll'), segEl = $('seg'), thumb = $('thumb');
+  var state = { cat: 'all', q: '', sev: 'all' };
+  var ov = {}; /* explicit open/close choices by rule id */
+  var re = null, token = 0;
+
+  var defs = [{ id: 'all', name: 'Все', color: '#dfe8ff' }].concat(CATS);
+  ballsEl.innerHTML = defs.map(function (c) {
+    return '<button class="ballbtn" type="button" data-cat="' + c.id + '" aria-pressed="false" style="--c:' + c.color + '" aria-label="' + esc(c.name) + '">' +
+      '<span class="hang"><span class="string"></span><span class="ball"><b class="n">0</b></span></span><span class="lab">' + esc(c.name) + '</span></button>';
+  }).join('');
+
+  (function () {
+    var html = '', idx = 0;
+    CATS.forEach(function (c) {
+      html += '<section class="group" style="--c:' + c.color + '"><div class="gh"><h2>' + esc(c.name) + '</h2><span class="gl"></span></div><p>' + esc(c.desc) + '</p><div class="cards">';
+      RULES.filter(function (r) { return r.c === c.id; }).forEach(function (r) {
+        html += '<article class="card" id="' + r.id + '" style="--c:' + c.color + ';--i:' + (idx++) + '">' +
+          '<button class="card-head" type="button" id="h-' + r.id + '" aria-expanded="false" aria-controls="p-' + r.id + '">' +
+          '<span class="ball"><b>' + r.n + '</b></span>' +
+          '<span class="head-text"><span class="title">' + esc(r.t) + '</span>' + r.s.split(' ').map(function (k) { return '<span class="pill" data-sev="' + k + '">' + SEV[k] + '</span>'; }).join('') + '</span>' +
+          '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
+          '<div class="panel" id="p-' + r.id + '" role="region" aria-labelledby="h-' + r.id + '"><div class="panel-in">' +
+          '<p class="text">' + esc(r.x) + '</p><p class="pun"><span>Наказание</span><b>' + esc(r.p) + '</b></p>' +
+          '<div class="panel-actions"><button class="link copy" type="button">Скопировать ссылку на правило</button></div></div></div></article>';
+      });
+      html += '</div></section>';
+    });
+    html += '<div class="empty" id="empty" hidden><h3>Ничего не найдено</h3><p id="emptyMsg"></p><button class="btn" id="reset" type="button">Сбросить фильтры</button></div>';
+    rulesEl.innerHTML = html;
+  })();
+
+  var emptyEl = $('empty');
+  var groups = Array.prototype.slice.call(rulesEl.querySelectorAll('.group'));
+  var headers = Array.prototype.slice.call(rulesEl.querySelectorAll('.gh, .group > p'));
+  var items = RULES.map(function (r) {
+    var el = document.getElementById(r.id);
+    return { r: r, el: el, title: el.querySelector('.title'), text: el.querySelector('.text'), pun: el.querySelector('.pun b'), head: el.querySelector('.card-head') };
+  });
+  var allEls = items.map(function (it) { return it.el; }).concat(headers);
+
+  function hl(s) {
+    if (!re) return esc(s);
+    var out = '', last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(s))) {
+      if (m[0] === '') { re.lastIndex++; continue; }
+      out += esc(s.slice(last, m.index)) + '<mark>' + esc(m[0]) + '</mark>';
+      last = m.index + m[0].length;
+    }
+    return out + esc(s.slice(last));
+  }
+  function visible(el) { return el.getClientRects().length > 0; }
+  function setOpen(el, v) {
+    if (v) el.setAttribute('data-open', ''); else el.removeAttribute('data-open');
+    el.querySelector('.card-head').setAttribute('aria-expanded', v ? 'true' : 'false');
+  }
+  function syncExpand() {
+    var vis = items.filter(function (it) { return !it.el.hidden; });
+    expandBtn.hidden = vis.length === 0;
+    var all = vis.length > 0 && vis.every(function (it) { return it.el.hasAttribute('data-open'); });
+    expandBtn.textContent = all ? T('collapse') : T('expand');
+  }
+  function moveThumb() {
+    var b = segEl.querySelector('[aria-pressed="true"]');
+    if (!b) return;
+    var first = !thumb.getAttribute('data-ready');
+    if (first) thumb.style.transition = 'none';
+    thumb.style.width = b.offsetWidth + 'px';
+    thumb.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+    if (first) { void thumb.offsetWidth; thumb.style.transition = ''; thumb.setAttribute('data-ready', '1'); }
+  }
+
+  function apply(animate) {
+    var my = ++token;
+    if (reduced) animate = false;
+    var terms = norm(state.q).split(/\s+/).filter(Boolean);
+    re = terms.length
+      ? new RegExp(terms.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/е/g, '[её]'); }).join('|'), 'gi')
+      : null;
+
+    var perCat = {}, total = 0, vis = {}, want = {}, shown = 0;
+    items.forEach(function (it) {
+      var r = it.r;
+      var hay = norm([r.n, r.n.replace('§', ''), r.t, r.x, r.p, catName[r.c], r.s.split(' ').map(function (k) { return SEV[k]; }).join(' ')].join(' '));
+      var m = terms.every(function (t) { return hay.indexOf(t) !== -1; }) && (state.sev === 'all' || r.s.split(' ').indexOf(state.sev) !== -1);
+      if (m) { perCat[r.c] = (perCat[r.c] || 0) + 1; total++; }
+      vis[r.id] = m && (state.cat === 'all' || state.cat === r.c);
+      if (vis[r.id]) shown++;
+      var auto = terms.length > 0 && terms.some(function (t) { return norm(r.x).indexOf(t) !== -1; });
+      want[r.id] = ov.hasOwnProperty(r.id) ? ov[r.id] : auto;
+      it.title.innerHTML = hl(r.t);
+      it.text.innerHTML = hl(r.x);
+      it.pun.innerHTML = hl(r.p);
+    });
+
+    Array.prototype.forEach.call(ballsEl.children, function (b) {
+      var id = b.getAttribute('data-cat');
+      var n = id === 'all' ? total : (perCat[id] || 0);
+      b.querySelector('.n').textContent = n;
+      b.setAttribute('aria-pressed', id === state.cat ? 'true' : 'false');
+      if (n === 0) b.setAttribute('data-zero', '1'); else b.removeAttribute('data-zero');
+    });
+    Array.prototype.forEach.call(segEl.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-sev') === state.sev ? 'true' : 'false');
+    });
+    moveThumb();
+    searchBox.classList.toggle('has-q', !!state.q);
+    statusEl.textContent = (state.q || state.cat !== 'all' || state.sev !== 'all')
+      ? T('shown', shown, RULES.length)
+      : T('total', RULES.length, CATS.length);
+    $('emptyMsg').textContent = (state.q ? T('noq', state.q) : '') + T('tryother');
+
+    var before = new Map();
+    var leaving = [];
+    if (animate) {
+      allEls.forEach(function (el) {
+        el.getAnimations().forEach(function (a) { if (a.constructor === window.Animation) a.cancel(); });
+      });
+      allEls.forEach(function (el) { if (visible(el)) before.set(el, el.getBoundingClientRect()); });
+      leaving = items.filter(function (it) { return !it.el.hidden && !vis[it.r.id]; });
+    }
+
+    function commit() {
+      items.forEach(function (it) {
+        it.el.hidden = !vis[it.r.id];
+        setOpen(it.el, !!want[it.r.id]);
+      });
+      groups.forEach(function (g) { g.hidden = !g.querySelector('.card:not([hidden])'); });
+      emptyEl.hidden = shown > 0;
+      if (animate) {
+        var k = 0;
+        allEls.forEach(function (el) {
+          if (!visible(el)) return;
+          var b = before.get(el);
+          if (b) {
+            var a = el.getBoundingClientRect(), dx = b.left - a.left, dy = b.top - a.top;
+            if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+              el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 560, easing: EASE });
+            }
+          } else {
+            el.animate([{ opacity: 0, transform: 'translateY(18px) scale(0.96)' }, { opacity: 1, transform: 'none' }],
+              { duration: 500, easing: EASE, delay: Math.min(k++, 8) * 35, fill: 'backwards' });
+          }
+        });
+      }
+      syncExpand();
+    }
+
+    if (animate && leaving.length) {
+      var fades = leaving.map(function (it) {
+        return it.el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(0.94)' }],
+          { duration: 200, easing: 'ease-out', fill: 'forwards' }).finished.catch(function () {});
+      });
+      Promise.all(fades).then(function () {
+        if (my !== token) return;
+        leaving.forEach(function (it) {
+          it.el.getAnimations().forEach(function (a) { if (a.constructor === window.Animation) a.cancel(); });
+        });
+        commit();
+      });
+    } else {
+      commit();
+    }
+  }
+
+  function resetAll() {
+    state.q = ''; state.cat = 'all'; state.sev = 'all';
+    qEl.value = '';
+    apply(true);
+  }
+
+  /* ---------- Links to a single rule ---------- */
+  function setHash(v) {
+    if (v === null) return;
+    try { history.replaceState(null, '', v ? '#' + v : location.pathname + location.search); } catch (e) {}
+  }
+  function copyLink(id) {
+    var url = location.href.split('#')[0] + '#' + id;
+    try {
+      navigator.clipboard.writeText(url).then(
+        function () { toast(T('copied')); },
+        function () { toast(T('copyfail')); }
+      );
+    } catch (e) { toast(T('copyfail')); }
+  }
+  function openFromHash() {
+    var m = /^#(r-\d+-\d+)$/.exec(location.hash);
+    if (!m) return;
+    var el = document.getElementById(m[1]);
+    if (!el) return;
+    state.cat = 'all'; state.sev = 'all'; state.q = ''; qEl.value = '';
+    ov[m[1]] = true;
+    apply(false);
+    setTimeout(function () { el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); }, 80);
+  }
+
+  /* ---------- Events ---------- */
+  rulesEl.addEventListener('click', function (e) {
+    if (e.target.closest('#reset')) { resetAll(); return; }
+    var cp = e.target.closest('.copy');
+    if (cp) { copyLink(cp.closest('.card').id); return; }
+    var head = e.target.closest('.card-head');
+    if (!head) return;
+    var card = head.parentElement;
+    var open = !card.hasAttribute('data-open');
+    ov[card.id] = open;
+    setOpen(card, open);
+    setHash(open ? card.id : (location.hash === '#' + card.id ? '' : null));
+    syncExpand();
+  });
+  rulesEl.addEventListener('pointermove', function (e) {
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+  expandBtn.addEventListener('click', function () {
+    var vis = items.filter(function (it) { return !it.el.hidden; });
+    var all = vis.every(function (it) { return it.el.hasAttribute('data-open'); });
+    vis.forEach(function (it) { ov[it.r.id] = !all; setOpen(it.el, !all); });
+    syncExpand();
+  });
+  ballsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.ballbtn');
+    if (!b) return;
+    state.cat = b.getAttribute('data-cat');
+    apply(true);
+  });
+  /* ---------- Прокрутка шаров: колесо, перетаскивание, стрелки ---------- */
+  (function () {
+    var sc = ballsEl.parentElement, down = false, moved = false, sx = 0, sl = 0;
+    var nav = document.createElement('div');
+    nav.className = 'balls-nav';
+    nav.innerHTML = '<button type="button" aria-label="Прокрутить влево">&lsaquo;</button><button type="button" aria-label="Прокрутить вправо">&rsaquo;</button>';
+    sc.parentNode.insertBefore(nav, sc);
+    nav.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      var dir = b === nav.firstChild ? -1 : 1;
+      sc.scrollBy({ left: dir * sc.clientWidth * 0.7, behavior: reduced ? 'auto' : 'smooth' });
+    });
+    sc.addEventListener('wheel', function (e) {
+      if (sc.scrollWidth <= sc.clientWidth) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { sc.scrollLeft += e.deltaY; e.preventDefault(); }
+    }, { passive: false });
+    sc.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; sx = e.clientX; sl = sc.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 4) { moved = true; sc.classList.add('dragging'); }
+      if (moved) sc.scrollLeft = sl - dx;
+    });
+    window.addEventListener('pointerup', function () { down = false; sc.classList.remove('dragging'); });
+    sc.addEventListener('click', function (e) {
+      if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; }
+    }, true);
+  })();
+  segEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    state.sev = b.getAttribute('data-sev');
+    apply(true);
+  });
+  var searchTimer = 0;
+  qEl.addEventListener('input', function () {
+    state.q = qEl.value.trim();
+    searchBox.classList.toggle('has-q', !!state.q);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () { apply(true); }, 150);
+  });
+  qEl.addEventListener('keydown', function (e) { if (e.key === 'Escape') { qEl.value = ''; state.q = ''; apply(true); } });
+  $('clear').addEventListener('click', function () { qEl.value = ''; state.q = ''; apply(true); qEl.focus(); });
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) || '';
+    if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !e.metaKey && !e.ctrlKey) { e.preventDefault(); qEl.focus(); }
+  });
+  window.addEventListener('hashchange', openFromHash);
+  var flying = false;
+  function flyToTop() {
+    var btn = $('toTop');
+    var from = window.pageYOffset || 0;
+    if (reduced || from < 2) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    btn.classList.remove('fly');
+    void btn.offsetWidth;
+    btn.classList.add('fly');
+    var dur = Math.min(1500, 600 + from * 0.18), t0 = null;
+    flying = true;
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function step(ts) {
+      if (!flying) return;
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur);
+      window.scrollTo({ top: from * (1 - ease(k)), behavior: 'instant' });
+      if (k < 1) requestAnimationFrame(step); else flying = false;
+    }
+    requestAnimationFrame(step);
+  }
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { flying = false; }, { passive: true });
+  });
+  $('toTop').addEventListener('click', flyToTop);
+
+  /* ---------- Smooth scroll: parallax + progress ---------- */
+  var scrollTarget = 0, scrollCur = 0, scrolling = false, progEl = $('progress'), toTopEl = $('toTop');
+  function maxScroll() { return Math.max(1, document.documentElement.scrollHeight - window.innerHeight); }
+  function scrollStep() {
+    scrollCur += (scrollTarget - scrollCur) * (reduced ? 1 : 0.1);
+    if (Math.abs(scrollTarget - scrollCur) < 0.2) { scrollCur = scrollTarget; scrolling = false; }
+    if (!reduced) root.style.setProperty('--p', scrollCur.toFixed(1));
+    progEl.style.transform = 'scaleX(' + Math.min(1, scrollCur / maxScroll()).toFixed(4) + ')';
+    if (scrolling) requestAnimationFrame(scrollStep);
+  }
+  function onScroll() {
+    scrollTarget = window.pageYOffset || 0;
+    toTopEl.classList.toggle('show', scrollTarget > 300);
+    if (!scrolling) { scrolling = true; requestAnimationFrame(scrollStep); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Countdown ---------- */
+  var target = new Date(2027, 0, 1, 0, 0, 0);
+  var cells = $('cells');
+  var LABELS = { ru: [['день', 'дня', 'дней'], ['час', 'часа', 'часов'], ['минута', 'минуты', 'минут'], ['секунда', 'секунды', 'секунд']], uk: [['день', 'дні', 'днів'], ['година', 'години', 'годин'], ['хвилина', 'хвилини', 'хвилин'], ['секунда', 'секунди', 'секунд']] };
+  var labels = LABELS.ru;
+  var lastVals = [-1, -1, -1, -1];
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  var timer = 0;
+  function tick() {
+    var diff = Math.floor((target - new Date()) / 1000);
+    if (diff <= 0) {
+      cells.outerHTML = '<p class="count-done" id="cells">' + T('done') + '</p>';
+      cells = $('cells');
+      clearInterval(timer);
+      return;
+    }
+    var vals = [Math.floor(diff / 86400), Math.floor(diff % 86400 / 3600), Math.floor(diff % 3600 / 60), diff % 60];
+    var els = cells.children;
+    for (var i = 0; i < 4; i++) {
+      if (vals[i] === lastVals[i]) continue;
+      var b = els[i].querySelector('b');
+      b.textContent = pad(vals[i]);
+      els[i].querySelector('span').textContent = plural(vals[i], labels[i]);
+      if (lastVals[i] !== -1 && !reduced) {
+        b.animate([{ transform: 'translateY(-40%)', opacity: 0.1 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: EASE });
+      }
+      lastVals[i] = vals[i];
+    }
+  }
+  timer = setInterval(tick, 1000);
+  tick();
+
+  /* ---------- Язык, искры и переключатели ---------- */
+  var TG_URL = 'https://t.me/MIRROR_RP2';
+  var L = 'ru';
+  var UI = {
+    ru: { h1s: 'Новогодний', lead: 'Полный свод правил MIRROR RP: за что и какое наказание. Ищите по названию, номеру параграфа или размеру штрафа.', ph: 'Поиск: RDM, штраф, парковка, 2.6', cd: 'До 2027 года осталось', done: 'С Новым годом! 2027 уже наступил.', flabel: 'Что грозит', all: 'Все', mute: 'Штраф', ban: 'Бан', expand: 'Развернуть все', collapse: 'Свернуть все', shown: 'Показано {a} из {b}',
+      total: function (a, b) { return 'Всего ' + a + ' ' + plural(a, ['правило', 'правила', 'правил']) + ' в ' + b + ' ' + plural(b, ['разделе', 'разделах', 'разделах']); },
+      noq: 'По запросу «{a}» правил нет. ', tryother: 'Попробуйте другое слово или сбросьте фильтры.', copied: 'Ссылка на правило скопирована', copyfail: 'Не удалось скопировать ссылку', copy: 'Скопировать ссылку на правило', empty: 'Ничего не найдено', reset: 'Сбросить фильтры', fq: 'Остались вопросы? Обратитесь к администрации проекта.', sign: 'С Новым годом!', ed: 'Редакция от 9 декабря 2026', upd: 'Обновлено 9 декабря 2026', snow: 'Снег', tgf: 'Наше сообщество в Telegram', pun: 'Наказание',
+      rules: ['правило', 'правила', 'правил'], sect: ['раздел', 'раздела', 'разделов'], sev: { warn: 'Взыскание', mute: 'Штраф', kpz: 'КПЗ', ban: 'Бан', info: 'Без санкции' } },
+    uk: { h1s: 'Новорічний', lead: 'Повний звід правил MIRROR RP: за що і яке покарання. Шукайте за назвою, номером параграфа або розміром штрафу.', ph: 'Пошук: RDM, штраф, паркування, 2.6', cd: 'До 2027 року залишилось', done: 'З Новим роком! 2027 вже настав.', flabel: 'Що загрожує', all: 'Усі', mute: 'Штраф', ban: 'Бан', expand: 'Розгорнути всі', collapse: 'Згорнути всі', shown: 'Показано {a} з {b}',
+      total: function (a, b) { return 'Усього ' + a + ' ' + plural(a, ['правило', 'правила', 'правил']) + ' у ' + b + ' ' + plural(b, ['розділі', 'розділах', 'розділах']); },
+      noq: 'За запитом «{a}» правил немає. ', tryother: 'Спробуйте інше слово або скиньте фільтри.', copied: 'Посилання на правило скопійовано', copyfail: 'Не вдалося скопіювати посилання', copy: 'Скопіювати посилання на правило', empty: 'Нічого не знайдено', reset: 'Скинути фільтри', fq: 'Залишились питання? Зверніться до адміністрації проєкту.', sign: 'З Новим роком!', ed: 'Редакція від 9 грудня 2026', upd: 'Оновлено 9 грудня 2026', snow: 'Сніг', tgf: 'Наша спільнота в Telegram', pun: 'Покарання',
+      rules: ['правило', 'правила', 'правил'], sect: ['розділ', 'розділи', 'розділів'], sev: { warn: 'Стягнення', mute: 'Штраф', kpz: 'КПЗ', ban: 'Бан', info: 'Без санкції' } }
+  };
+  function T(k, a, b) {
+    if (!UI) return '';
+    var v = (UI[L] || UI.ru)[k];
+    if (typeof v === 'function') return v(a, b);
+    return String(v).replace('{a}', a).replace('{b}', b);
+  }
+  var CU = {
+    base: ['Поведінка та спілкування', 'Образи, погрози, хуліганство та пропаганда.'], pdd: ['ПДР і транспорт', 'Правила дорожнього руху та поведінка за кермом.'], green: ['Зелені зони', 'Що не можна робити в безпечних зонах.'],
+    crime: ['Зброя та кримінальні порушення', 'Зброя, наркотики, вбивства, розбій і тілесні ушкодження.'], rp: ['RP-терміни', 'RDM, VDM, PG, MetaGaming та інші порушення відіграшу.'], skins: ['Скіни та форма', 'Що можна й не можна носити.'],
+    police: ['Дії поліції', 'Кафф, тайзер, силові заходи та перевищення повноважень.'], court: ['Суд', 'Поведінка в залі суду та обов’язки судді.'], voice: ['Голосовий чат', 'Правила спілкування в голосовому каналі.'],
+    corrupt: ['Корупція', 'Хабарі, посередництво та приховування.'], land: ['Приватна територія', 'Чужі будинки, ділянки та екстрені служби.'], admin: ['Адміністрація', 'Повага до адміністрації та розборів.'],
+    arrest: ['Затримання та процедура', 'Обов’язки співробітника під час затримання, обшуку та відеофіксації.'], rob: ['Пограбування та вандалізм', 'Магазини, банки, сейфи та пошкодження майна.'], copcrim: ['Поліція та кримінал', 'Зв’язки з кримінальними елементами та поведінка під час погонь.'],
+    kidnap: ['Викрадення', 'Правила викрадень і перемовника.'], misc: ['Інші заборони', 'Рейдерство, ПЗ, баги та інше.'], cuffs: ['Зняття наручників', 'Відмички та злам наручників.'], rights: ['Права громадян', 'Гарантії та відповідальність держслужбовців.']
+  };
+  var UKT = {
+    '1.1': 'Образи та цькування', '1.2': 'Образа співробітника', '1.3': 'Образа родичів', '1.4': 'Згадування родичів', '1.5': 'Погрози в реальному житті', '1.6': 'Дрібне хуліганство', '1.7': 'Хуліганство', '1.8': 'Пропаганда та гімни',
+    '2.1': 'Неправильне паркування', '2.2': 'Розворот у заборонених місцях', '2.3': 'Зустрічна смуга', '2.4': 'Невімкнені фари', '2.5': 'Червоний сигнал світлофора', '2.6': 'Значне перевищення швидкості', '2.6.1': 'Перевищення швидкості та перешкоди', '2.6.2': 'ПДР: ДТП', '2.6.3': 'ПДР: травми середньої тяжкості', '2.6.4': 'ПДР: тяжкі травми або смерть',
+    '2.7': 'Об’їзд шлагбаума', '2.8': 'Поворотники та задній хід', '2.9': 'Рух поза дорогами', '2.10': 'Необережна їзда', '2.11': 'Пішохідний перехід', '2.12': 'Круговий рух', '2.13': 'Обгін у заборонених місцях', '2.14': 'Втеча з місця ДТП', '2.15': 'Мопеди та скутери', '2.16': 'Сільгосптранспорт у місті', '2.17': 'Ігнорування зупинки в погоні', '2.18': 'Маячки без потреби', '2.19': 'Автосервіс під час погоні', '2.20': 'Їзда без коліс', '2.21': 'Орендований мопед із розшуком', '2.22': 'Ігнорування адмін-кару', '2.23': 'Спецтранспорт без переваги', '2.24': 'Аварійна обстановка', '2.25': 'Гучна музика в авто',
+    '3.1': 'Зброя в руках у ЗЗ', '3.2': 'Провокації та бійки в ЗЗ', '3.3': 'Застосування зброї в ЗЗ', '3.4': 'Маска в ЗЗ', '3.5': 'Піротехніка в ЗЗ',
+    '4.1': 'Зброя без ліцензії', '4.2': 'Відкрите носіння зброї', '4.3': 'Зброя в людному місці', '4.4': 'Напад на держслужбовця', '4.5': 'Опір затриманню зі зброєю', '4.6': 'Нелегальна холодна зброя', '4.7': 'Нелегальна вогнепальна зброя', '4.8': 'Зберігання наркотиків', '4.9': 'Крадені речі', '4.10': 'Збут наркотиків', '4.11': 'Збут зброї', '4.12': 'Вбивство людини', '4.13': 'Збройний розбій', '4.14': 'Легкі тілесні ушкодження', '4.15': 'Тілесні ушкодження середньої тяжкості', '4.16': 'Тяжкі тілесні ушкодження',
+    '5.6': 'Відсутність Fear RP', '5.12': 'Вбивство AFK-персонажа',
+    '6.1': 'Образливі та громіздкі скіни', '6.2': 'Скіни тварин', '6.3': 'Політична символіка', '6.4': 'Символіка на формі спецслужб',
+    '7.1': 'Кафф без причини', '7.2': 'Планшет без підстав', '7.3': 'Кафф заради помсти', '7.4': 'Тайзер без причини', '7.5': 'Тайзер у зеленій зоні', '7.6': 'Зайве застосування сили', '7.7': 'Пограбування з боку поліції', '7.8': 'Перевищення повноважень', '7.9': 'Непідкорення держслужбовцю',
+    '8.1': 'Тиск на суддю, офіцера, адвоката', '8.2': 'Покривання суддею', '8.3': 'Недбалість судді', '8.4': 'Повноваження судді в особистих цілях', '8.5': 'Неадекватна поведінка в суді', '8.6': 'Перебивання судді чи адвоката', '8.7': 'Ігнорування рішення суду', '8.8': 'Зауваження охорони суду', '8.9': 'Кафф у суді без причин', '8.10': 'Хто може бути в залі суду', '8.11': 'Неявка судді', '8.12': 'Перешкода судовому процесу', '8.13': 'Некомпетентність посадової особи', '8.14': 'Відмова від давання свідчень', '8.15': 'Неправдиві свідчення', '8.16': 'Неповага до суду', '8.17': 'Перешкода судовому процесу (2)',
+    '9.1': 'ПЗ для зміни голосу', '9.2': 'Сторонні звуки та музика', '9.3': 'Перебивання та шум у войсі',
+    '10.1': 'Пропозиція хабаря', '10.2': 'Прийняття хабаря', '10.3': 'Посередництво в корупції', '10.4': 'Приховування корупції',
+    '11.1': 'Привласнення чужої території', '11.2': 'Проникнення на чужу територію', '11.3': 'Відмова залишити територію', '11.4': 'Стрілянина з приватного будинку', '11.5': 'Паркування на приватній території', '11.6': 'Перешкода екстреним службам',
+    '12.1': 'Образа адміністрації', '12.2': 'Образа рідних адміністрації', '12.3': 'Неповага та перешкода роботі', '12.4': 'Непідкорення адміністрації', '12.5': 'Погрози адміністрації', '12.6': 'Обман адміністрації', '12.7': 'Втручання в розбори', '12.8': 'Вихід під час розгляду',
+    '13.1': 'Непредставлення співробітника', '13.2': 'Немає відеофіксації затримання', '13.3': 'Нероз’яснення прав (Міранда)', '13.4': 'Немає опису складу злочину', '13.5': 'Неоголошення статей', '13.6': 'Порядок затримання', '13.7': 'Надання медичної допомоги', '13.8': 'Права затриманого та засідання суду', '13.9': 'Відеофіксація (боді-камера)',
+    '14.1': 'Пограбування магазину', '14.2': 'Пограбування заправки', '14.3': 'Пограбування ювелірного магазину', '14.4': 'Пограбування сейфа', '14.5': 'Пограбування контейнера', '14.6': 'Пограбування банку', '14.7': 'Пограбування торгового автомата', '14.8': 'Вандалізм',
+    '15.1': 'Службове місце', '15.2': 'Контакти поліції з кримінальними елементами', '15.3': 'Допомога цивільних поліції', '15.4': 'Спільні дії з кримінальними елементами', '15.5': 'Посадка в погоні',
+    '16.1': 'Щонайменше двоє викрадачів', '16.2': 'Перемовника не викликано', '16.3': 'Вимоги до викраденого', '16.4': 'Викрадення перемовника', '16.5': 'Викрадення в зелених зонах', '16.6': 'Час на приїзд перемовника', '16.7': 'Викрадення проти волі', '16.8': 'Спроба викрадення',
+    '17.1': 'Рейдерство', '17.2': 'Спам і реклама', '17.3': 'Заборонене ПЗ', '17.5': 'Радар без дозволу', '17.6': 'Несплата штрафу', '17.7': 'Гра без войсу', '17.8': 'Важкодоступні місця', '17.9': 'Робота без фракцій',
+    '18.1': 'Під час перестрілки чи погоні', '18.2': 'У ПД, суді чи КПЗ', '18.3': 'У службовому авто поліції', '18.4': 'Під час процесуальних дій', '18.5': 'Без відіграшу', '18.6': 'У зеленій зоні', '18.7': 'Через текстури', '18.8': 'У тяжкому стані', '18.9': 'У воді',
+    '19.1': 'Право на життя, свободу та пересування', '19.2': 'Право на захист і правову допомогу', '19.3': 'Право на повагу, особисте життя та майно', '19.4': 'Свобода слова та особистої думки', '19.5': 'Право на шлюб і участь у виборах', '19.6': 'Презумпція невинуватості', '19.7': 'Право на медичну допомогу', '19.8': 'Право на чесний і відкритий суд', '19.9': 'Заборона катувань і жорстокого поводження', '19.10': 'Право на працю та підприємництво'
+  };
+  var PR = [
+    [/Автоматический/g, 'Автоматичний'], [/Предупреждение/g, 'Попередження'], [/Нарушение:/g, 'Порушення:'],
+    [/Оказание помощи обязательно/g, 'Надання допомоги обов’язкове'], [/Соблюдение процедуры/g, 'Дотримання процедури'], [/Соблюдение таймингов/g, 'Дотримання таймінгів'],
+    [/Перманентный бан/g, 'Перманентний бан'], [/Сначала кик, потом/g, 'Спочатку кік, потім'], [/За каждые неоплаченные/g, 'За кожні несплачені'], [/1 минута КПЗ/g, '1 хвилина КПЗ'],
+    [/Со стороны гос\. служащих/g, 'З боку держслужбовців'], [/За нарушение/g, 'За порушення'], [/За ограничение/g, 'За обмеження'], [/За препятствование/g, 'За перешкоджання'], [/За отказ/g, 'За відмову'],
+    [/\(пострадавшему\)/g, '(потерпілому)'], [/в зависимости от тяжести/g, 'залежно від тяжкості'], [/в зависимости от ситуации/g, 'залежно від ситуації'], [/по ситуации/g, 'за ситуацією'],
+    [/Снятие с должности/g, 'Зняття з посади'], [/снятие с должности/g, 'зняття з посади'], [/Выговор/g, 'Догана'], [/выговор/g, 'догана'], [/в личное дело/g, 'в особову справу'], [/сотруднику/g, 'співробітнику'],
+    [/изъятие вещей/g, 'вилучення речей'], [/изъятие/g, 'вилучення'], [/\(водитель\)/g, '(водій)'], [/\(пешеходы\)/g, '(пішоходи)'], [/к текущему сроку/g, 'до поточного терміну'],
+    [/бана/g, 'бану'], [/до 1 суток/g, 'до 1 доби'], [/(\d) сутки/g, '$1 доба'], [/суток/g, 'діб'], [/дней/g, 'днів'], [/([2-4]) дня/g, '$1 дні'],
+    [/часов/g, 'годин'], [/минута/g, 'хвилина'], [/минут/g, 'хвилин'],
+    [/(^|\s)От /g, '$1Від '], [/(^|\s)от /g, '$1від '], [/(^|\s)или(\s)/g, '$1або$2'], [/(^|\s)либо(\s)/g, '$1або$2'], [/Кик/g, 'Кік'], [/кик/g, 'кік']
+  ];
+  function ukPun(p) { PR.forEach(function (x) { p = p.replace(x[0], x[1]); }); return p; }
+
+  RULES.forEach(function (r) { r.t0 = r.t; r.p0 = r.p; });
+  CATS.forEach(function (c) { c.name0 = c.name; c.desc0 = c.desc; });
+  var langSeg = $('langSeg');
+  function place(seg, first) {
+    var th = seg.querySelector('.thumb'), b = seg.querySelector('[aria-pressed="true"]');
+    if (!th || !b) return;
+    if (first) th.style.transition = 'none';
+    th.style.width = b.offsetWidth + 'px';
+    th.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+    if (first) { void th.offsetWidth; th.style.transition = ''; }
+  }
+  function squash(th) { th.classList.remove('go'); void th.offsetWidth; th.classList.add('go'); }
+  function setLang(l, first) {
+    L = l;
+    document.documentElement.lang = l;
+    if (!first) store.set('kodeks-lang', l);
+    var u = UI[l];
+    function s(sel, v) { var e = document.querySelector(sel); if (e) e.textContent = v; }
+    s('#h1s', u.h1s); s('.lead', u.lead); qEl.placeholder = u.ph; s('.countdown-h', u.cd); s('.flabel', u.flabel);
+    s('#seg [data-sev="all"]', u.all); s('#seg [data-sev="mute"]', u.mute); s('#seg [data-sev="ban"]', u.ban);
+    s('#snowLbl', u.snow); s('#fq', u.fq); s('.sign', u.sign); s('#fed', u.ed); s('#tgFoot', u.tgf);
+    s('#empty h3', u.empty); s('#reset', u.reset);
+    Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (e) { e.textContent = u.copy; });
+    Array.prototype.forEach.call(document.querySelectorAll('.pun span'), function (e) { e.textContent = u.pun; });
+    for (var k in u.sev) SEV[k] = u.sev[k];
+    Array.prototype.forEach.call(document.querySelectorAll('.pill'), function (e) { e.textContent = SEV[e.getAttribute('data-sev')]; });
+    RULES.forEach(function (r) {
+      r.t = (l === 'uk' && UKT[r.n.slice(1)]) || r.t0;
+      r.p = l === 'uk' ? ukPun(r.p0) : r.p0;
+    });
+    CATS.forEach(function (c, i) {
+      c.name = l === 'uk' ? CU[c.id][0] : c.name0;
+      c.desc = l === 'uk' ? CU[c.id][1] : c.desc0;
+      catName[c.id] = c.name;
+      var g = groups[i];
+      g.querySelector('h2').textContent = c.name;
+      g.querySelector('.gh').nextElementSibling.textContent = c.desc;
+      ballsEl.querySelector('[data-cat="' + c.id + '"] .lab').textContent = c.name;
+    });
+    ballsEl.querySelector('[data-cat="all"] .lab').textContent = u.all;
+    labels = LABELS[l]; lastVals = [-1, -1, -1, -1];
+    var cd = document.querySelector('.count-done');
+    if (cd) cd.textContent = u.done; else tick();
+    renderMeta();
+    Array.prototype.forEach.call(langSeg.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false'); });
+    apply(false);
+    place(langSeg, first);
+    moveThumb();
+    if (!first) squash(langSeg.querySelector('.thumb'));
+  }
+  $('tgBtn').href = TG_URL; $('tgFoot').href = TG_URL;
+  langSeg.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b && b.getAttribute('data-lang') !== L) setLang(b.getAttribute('data-lang'));
+  });
+  var gate = $('gate');
+  function closeGate() { gate.classList.add('out'); root.style.overflow = ''; }
+  gate.addEventListener('click', function (e) {
+    var b = e.target.closest('.gbtn');
+    if (!b) return;
+    setLang(b.getAttribute('data-lang'));
+    setTimeout(closeGate, reduced ? 0 : 380);
+  });
+  segEl.addEventListener('click', function () { squash(thumb); });
+
+  var fx = document.createElement('div');
+  fx.className = 'fx';
+  document.body.appendChild(fx);
+  var SEVC = { all: '#ffffff', mute: '#5fe08a', ban: '#ff5c5c' };
+  function burst(el, color, n) {
+    if (reduced) return;
+    var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, i;
+    var ring = document.createElement('i');
+    ring.className = 'ring';
+    ring.style.cssText = 'left:' + x + 'px;top:' + y + 'px;--sc:' + color;
+    fx.appendChild(ring);
+    ring.animate([{ transform: 'scale(0.3)', opacity: 0.95 }, { transform: 'scale(' + Math.min(7, 2.5 + r.width / 24) + ')', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(0.15, 0.7, 0.3, 1)' }).onfinish = function () { ring.remove(); };
+    for (i = 0; i < n; i++) {
+      var sp = document.createElement('i'), a = (i / n) * 6.2832 + Math.random() * 0.5, d = 34 + Math.random() * 58;
+      sp.className = 'spark';
+      sp.style.cssText = 'left:' + x + 'px;top:' + y + 'px;--sc:' + color;
+      fx.appendChild(sp);
+      (function (el2) {
+        el2.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + (Math.cos(a) * d).toFixed(1) + 'px,' + (Math.sin(a) * d + 14).toFixed(1) + 'px) scale(0)', opacity: 0 }], { duration: 520 + Math.random() * 380, easing: 'cubic-bezier(0.1, 0.8, 0.3, 1)' }).onfinish = function () { el2.remove(); };
+      })(sp);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.seg button, .ballbtn, .btn, #expandAll, .balls-nav button, .card-head, .gbtn') : null;
+    if (!t) return;
+    var sv = t.getAttribute('data-sev'), c = sv ? SEVC[sv] : (t.id === 'tgBtn' ? '#82d6ff' : getComputedStyle(t).getPropertyValue('--c').trim());
+    burst(t, c || '#ffcd62', t.classList.contains('card-head') ? 8 : 16);
+  }, true);
+
+  var savedLang = store.get('kodeks-lang');
+  setLang(savedLang === 'uk' ? 'uk' : 'ru', true);
+  if (savedLang) gate.classList.add('out'); else root.style.overflow = 'hidden';
+
+  /* ---------- Falling snow ---------- */
+  var cv = $('snow'), ctx = cv.getContext('2d');
+  var W = 0, H = 0, flakes = [], raf = 0, snowOn = false;
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function makeFlakes() {
+    var n = Math.round(Math.min(110, W / 11));
+    flakes = [];
+    for (var i = 0; i < n; i++) {
+      flakes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.4 + 0.7, v: Math.random() * 0.9 + 0.35, p: Math.random() * 6.28, s: Math.random() * 0.6 + 0.2 });
+    }
+  }
+  function frame() {
+    if (!snowOn) return;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.v; f.p += 0.012; f.x += Math.sin(f.p) * f.s;
+      if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+      if (f.x > W + 6) f.x = -6;
+      if (f.x < -6) f.x = W + 6;
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.45 + f.r * 0.2).toFixed(2) + ')';
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function setSnow(on) {
+    snowOn = on;
+    $('snowBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
+    cancelAnimationFrame(raf);
+    if (on) { resize(); makeFlakes(); raf = requestAnimationFrame(frame); }
+    else ctx.clearRect(0, 0, W, H);
+  }
+  $('snowBtn').addEventListener('click', function () { setSnow(!snowOn); store.set('kodeks-snow', snowOn ? 'on' : 'off'); });
+  document.addEventListener('visibilitychange', function () {
+    if (!snowOn) return;
+    cancelAnimationFrame(raf);
+    if (!document.hidden) raf = requestAnimationFrame(frame);
+  });
+
+  var resizeTimer = 0;
+  window.addEventListener('resize', function () {
+    if (snowOn) { resize(); makeFlakes(); }
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { drawGarland(); moveThumb(); onScroll(); }, 150);
+  });
+
+  var savedSnow = store.get('kodeks-snow');
+  setSnow(savedSnow ? savedSnow === 'on' : !reduced);
+
+  /* ---------- Start ---------- */
+  apply(false);
+  openFromHash();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveThumb(); drawGarland(); });
+  setTimeout(function () { rulesEl.classList.remove('intro'); }, 2400);
+})();
+</script>
+
+</body></html>
